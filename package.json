@@ -1,0 +1,43 @@
+{
+  "name": "webservices-taak",
+  "version": "1.0.0",
+  "description": "Demo application for the course Web Services.",
+  "main": "index.ts",
+  "repository": "https://github.com/HOGENT-frontendweb/frontendweb-2425-YouriDeKeersmaecker.git",
+  "license": "MIT",
+  "private": true,
+  "packageManager": "yarn@4.4.0",
+  "scripts": {
+    "start:dev": "tsx watch --env-file .env --inspect=0.0.0.0:9001 src/index.ts",
+    "build": "tsc",
+    "lint": "eslint ."
+  },
+  "prisma": {
+    "schema": "src/data/schema.prisma",
+    "seed": "tsx ./src/data/seed.ts"
+  },
+  "dependencies": {
+    "@koa/cors": "^5.0.0",
+    "@koa/router": "^13.1.0",
+    "@prisma/client": "^5.21.1",
+    "config": "^3.3.12",
+    "koa": "^2.15.3",
+    "koa-bodyparser": "^4.4.1",
+    "prisma": "^5.21.1",
+    "winston": "^3.15.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.12.0",
+    "@stylistic/eslint-plugin": "^2.9.0",
+    "@types/config": "^3.3.5",
+    "@types/koa": "^2.15.0",
+    "@types/koa-bodyparser": "^4.3.12",
+    "@types/koa__cors": "^5",
+    "@types/koa__router": "^12.0.4",
+    "@types/node": "^22.7.5",
+    "eslint": "^9.12.0",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.9.0"
+  }
+}

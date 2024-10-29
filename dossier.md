@@ -4,9 +4,9 @@
 > Lees <https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet> om te weten hoe een Markdown-bestand opgemaakt moet worden.
 > Verwijder alle instructies (lijnen die starten met >).
 
-- Student: VOORNAAM NAAM
-- Studentennummer: xxxxxxxxx
-- E-mailadres: <mailto:voornaam.naam@student.hogent.be>
+- Student: Youri De Keersmaecker
+- Studentennummer: 202301319
+- E-mailadres: youri.dekeersmaecker@student.hogent.be
 - Demo: <DEMO_LINK_HIER>
 - GitHub-repository: <GITHUB_REPO_LINK_HIER>
 - Front-end Web Development
