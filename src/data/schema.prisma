@@ -35,7 +35,7 @@ model Star {
   name     String   @db.VarChar(255)
   class    String   @db.VarChar(255)
   systemId Int      @db.UnsignedInt
-  system   System   @relation(fields: [systemId], references: [systemId], onDelete: NoAction, onUpdate: NoAction, map: "fk_star_system") // Many-to-one relation with System
+  system  System   @relation(fields: [systemId], references: [systemId], onDelete: NoAction, onUpdate: NoAction, map: "fk_star_system") // Many-to-one relation with System
 }
 
 model Planet {
@@ -47,18 +47,7 @@ model Planet {
   oxygenLevels  Int      @db.UnsignedTinyInt
   systemId      Int      @db.UnsignedInt
   system        System   @relation(fields: [systemId], references: [systemId], onDelete: NoAction, onUpdate: NoAction, map: "fk_planet_system") // Many-to-one relation with System
-  planetResources PlanetResource[] 
-}
-
-model PlanetResource {
-  @@map("planet_resources") 
-
-  resourceId Int      @db.UnsignedInt
-  planetId   Int      @db.UnsignedInt
-  planet     Planet   @relation(fields: [planetId], references: [planetId], onDelete: NoAction, onUpdate: NoAction, map: "fk_planet_resource_planet")
-  resource   Resource @relation(fields: [resourceId], references: [resourceId], onDelete: NoAction, onUpdate: NoAction, map: "fk_planet_resource_resource")
-
-  @@id([resourceId, planetId]) 
+  resources     Resource[]
 }
 
 model Resource {
@@ -68,5 +57,5 @@ model Resource {
   name            String               @db.VarChar(255)
   hazardous       Boolean
   type            String               @db.VarChar(255)
-  planetResources PlanetResource[]     
+  planets Planet[]     
 }
