@@ -3,8 +3,6 @@ import { PrismaClient } from '@prisma/client';
 const prisma = new PrismaClient();
 
 async function main() {
-  // Seed Systems
-  // ============
   await prisma.system.createMany({
     data: [
       {
@@ -16,8 +14,6 @@ async function main() {
     ],
   });
 
-  // Seed Stars
-  // ==========
   await prisma.star.createMany({
     data: [
       {
@@ -38,8 +34,6 @@ async function main() {
     ],
   });
 
-  // Seed Planets
-  // ============
   await prisma.planet.createMany({
     data: [
       {
@@ -63,8 +57,6 @@ async function main() {
     ],
   });
 
-  // Seed Resources
-  // ==============
   await prisma.resource.createMany({
     data: [
       {
@@ -85,8 +77,6 @@ async function main() {
     ],
   });
 
-  // Seed Planet Resources (Many-to-Many relation between Planet and Resource)
-  // ========================================================================
   await prisma.planetResource.createMany({
     data: [
       {
@@ -108,8 +98,6 @@ async function main() {
     ],
   });
 
-  // Seed Explorers
-  // ==============
   await prisma.explorer.createMany({
     data: [
       {
@@ -128,7 +116,6 @@ async function main() {
   });
 }
 
-// Execute the main function and handle errors
 main()
   .then(async () => {
     await prisma.$disconnect();

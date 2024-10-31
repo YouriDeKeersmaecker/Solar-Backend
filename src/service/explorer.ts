@@ -55,11 +55,7 @@ export const create = async ({ name, height, weight, systemId }: ExplorerCreateI
   });
 };
 
-export const updateById = async (explorerId: number, {
-  name,
-  height,
-  weight,
-  systemId,
+export const updateById = async (explorerId: number, {name, height, weight, systemId,
 }: ExplorerUpdateInput): Promise<Explorer> => {
   const existingSystem = await systemService.getById(systemId);
 
@@ -75,7 +71,7 @@ export const updateById = async (explorerId: number, {
       name,
       height,
       weight,
-      systemId: systemId, 
+      systemId, 
     },
     select: EXPLORER_SELECT,
   });
