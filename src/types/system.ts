@@ -1,6 +1,6 @@
-import type { Entity, ListResponse } from './common';
+import type {ListResponse } from './common';
 
-export interface System extends Entity {
+export interface System {
   systemId: number;
   name: string;
 }

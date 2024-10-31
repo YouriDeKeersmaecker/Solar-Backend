@@ -1,7 +1,7 @@
-import type { Entity, ListResponse } from './common';
+import type { ListResponse } from './common';
 import type { System } from './system';
 
-export interface Explorer extends Entity {
+export interface Explorer {
   explorerId: number;
   name: string;
   height: number;

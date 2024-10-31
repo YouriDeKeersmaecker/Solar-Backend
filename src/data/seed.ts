@@ -30,6 +30,11 @@ async function main() {
         class: 'Red Supergiant',
         systemId: 2,
       },
+      {
+        name: 'Betelgeuse2',
+        class: 'Red Supergiant',
+        systemId: 2,
+      },
     ],
   });
 

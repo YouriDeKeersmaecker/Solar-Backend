@@ -1,6 +1,3 @@
-export interface Entity {
-}
-  
 export interface ListResponse<T> {
   items: T[];
 }
