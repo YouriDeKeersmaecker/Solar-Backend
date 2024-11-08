@@ -77,25 +77,40 @@ async function main() {
     ],
   });
 
-  await prisma.planetResource.createMany({
-    data: [
-      {
-        resourceId: 1,
-        planetId: 1,
+  await prisma.planet.update({
+    where: { planetId: 1  },
+    data: {
+      resources: {
+        connect: [
+          { resourceId: 1 }, // Water
+          { resourceId: 2 }, // Iron
+        ],
       },
-      {
-        resourceId: 2,
-        planetId: 1,
+    },
+  });
+
+  await prisma.planet.update({
+    where: { planetId: 2  },
+    data: {
+      resources: {
+        connect: [
+          { resourceId: 1 }, // Water
+          { resourceId: 2 }, // Iron
+        ],
       },
-      {
-        resourceId: 1,
-        planetId: 2,
+    },
+  });
+
+  await prisma.planet.update({
+    where: { planetId: 3  },
+    data: {
+      resources: {
+        connect: [
+          { resourceId: 1 }, // Water
+          { resourceId: 3 }, // Methane
+        ],
       },
-      {
-        resourceId: 3,
-        planetId: 3,
-      },
-    ],
+    },
   });
 
   await prisma.explorer.createMany({

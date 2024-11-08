@@ -8,9 +8,9 @@ export const getAll = async (): Promise<System[]> => {
 export const getById = async (systemId: number): Promise<System> => {
   const system = await prisma.system.findUnique({
     where: {
-      systemId: systemId,
+      systemId,
     },
-    include: { //alleen de sterren deel van het system
+    include: {
       stars: {
         select: {
           starId: true,

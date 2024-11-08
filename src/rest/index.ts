@@ -3,6 +3,8 @@ import installExplorerRouter from './explorer';
 import installHealthRouter from './health';
 import installSystemRouter from './system'; 
 import installStarRouter from './star';
+import installResourceRouter from './resource';
+import installPlanetRouter from './planet';
 import type { BudgetAppContext, BudgetAppState, KoaApplication } from '../types/koa';
 
 export default (app: KoaApplication) => {
@@ -14,6 +16,8 @@ export default (app: KoaApplication) => {
   installHealthRouter(router);
   installSystemRouter(router); 
   installStarRouter(router); 
+  installResourceRouter(router); 
+  installPlanetRouter(router); 
 
   app.use(router.routes())
     .use(router.allowedMethods());

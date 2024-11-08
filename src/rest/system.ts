@@ -14,6 +14,7 @@ import type { IdParams } from '../types/common';
 
 const getAllSystems = async (ctx: KoaContext<GetAllSystemsResponse>) => {
   const systems = await systemService.getAll();
+  ctx.status = 201;
   ctx.body = {
     items: systems,
   };

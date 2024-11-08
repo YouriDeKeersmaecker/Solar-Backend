@@ -1,2 +1,3 @@
 referentie_id weghalen uit response
 sql connecten aan logger
+statusen toevoegen in rest laag

@@ -27,7 +27,7 @@ oxygenLevels
 **planetID
 
 
-[Recourses]
+[Recourse]
 *recourseID
 name
 hazardous

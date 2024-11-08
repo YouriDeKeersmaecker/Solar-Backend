@@ -47,7 +47,7 @@ model Planet {
   oxygenLevels  Int      @db.UnsignedTinyInt
   systemId      Int      @db.UnsignedInt
   system        System   @relation(fields: [systemId], references: [systemId], onDelete: NoAction, onUpdate: NoAction, map: "fk_planet_system") // Many-to-one relation with System
-  resources     Resource[]
+  resources     Resource[]  
 }
 
 model Resource {
