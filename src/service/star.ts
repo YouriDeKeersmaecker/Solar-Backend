@@ -1,17 +1,13 @@
 import { prisma } from '../data'; 
 import type { Star, StarCreateInput, StarUpdateInput } from '../types/star';
-import * as systemService from './system'; 
+import * as systemService from './system';
+import ServiceError from '../core/serviceError';
+import handleDBError from './_handleDBError'; 
 
 const STAR_SELECT = {
   starId: true,
   name: true,
   class: true,
-  system: {
-    select: {
-      systemId: true,
-      name: true,
-    },
-  },
 };
 
 export const getAll = async (): Promise<Star[]> => {
@@ -29,53 +25,60 @@ export const getById = async (starId: number): Promise<Star> => {
   });
 
   if (!star) {
-    throw new Error('No star with this starId exists');
+    throw ServiceError.notFound('No star with this starId exists');
   }
 
   return star;
 };
 
-export const create = async ({ name, class: starClass, systemId }: StarCreateInput): Promise<Star> => {
-  const existingSystem = await systemService.getById(systemId);
+export const create = async ({ 
+  name, 
+  class: starClass, 
+  systemId,
+}: StarCreateInput): Promise<Star> => {
 
-  if (!existingSystem) {
-    throw new Error(`There is no system with id ${systemId}.`);
+  try {
+    await systemService.checkSystemExists(systemId);
+    return await prisma.star.create({
+      data: {
+        name,
+        class: starClass,
+        systemId,
+      },
+      select: STAR_SELECT,
+    });
+  } catch (error) {
+    throw handleDBError(error);
   }
-
-  return prisma.star.create({
-    data: {
-      name,
-      class: starClass,
-      systemId,
-    },
-    select: STAR_SELECT,
-  });
 };
 
 export const updateById = async (starId: number,{name, class: starClass, systemId}: StarUpdateInput): Promise<Star> => {
-  const existingSystem = await systemService.getById(systemId);
-
-  if (!existingSystem) {
-    throw new Error(`There is no system with id ${systemId}.`);
+  try {
+    await systemService.checkSystemExists(systemId);
+    return await prisma.star.update({
+      where: {
+        starId,
+      },
+      data: {
+        name, 
+        class: starClass,
+        systemId,
+      },
+      select: STAR_SELECT,
+    });
+  } catch (error) {
+    throw handleDBError(error);
   }
-
-  return prisma.star.update({
-    where: {
-      starId,
-    },
-    data: {
-      name, 
-      class: starClass,
-      systemId,
-    },
-    select: STAR_SELECT,
-  });
 };
 
 export const deleteById = async (starId: number): Promise<void> => {
-  await prisma.star.delete({
-    where: {
-      starId,
-    },
-  });
+  try {
+    await prisma.star.delete({
+      where: {
+        starId,
+      },
+    });
+  } catch (error) {
+    throw handleDBError(error);
+  }
 };

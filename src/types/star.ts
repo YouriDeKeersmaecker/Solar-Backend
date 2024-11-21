@@ -1,11 +1,9 @@
 import type { ListResponse } from './common';
-import type { System } from './system';
 
 export interface Star {
   starId: number;
   name: string;
   class: string;
-  system: Pick<System, 'systemId' | 'name'>; 
 }
 
 export interface StarCreateInput {

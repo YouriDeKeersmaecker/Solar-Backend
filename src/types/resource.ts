@@ -1,12 +1,10 @@
 import type { ListResponse } from './common';
-import type { Planet } from './planet';
 
 export interface Resource {
   resourceId: number; 
   name: string;
   hazardous: boolean;
   type: string;
-  planets: Pick<Planet, 'planetId' | 'name'>[]; 
 }
 
 export interface ResourceCreateInput {

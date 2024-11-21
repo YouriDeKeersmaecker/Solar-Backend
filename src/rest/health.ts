@@ -8,11 +8,13 @@ const ping = async (ctx: KoaContext<PingResponse>) => {
   ctx.status = 200;
   ctx.body = healthService.ping();
 };
+ping.validationScheme = null;
 
 const getVersion = async (ctx: KoaContext<VersionResponse>) => {
   ctx.status = 200;
   ctx.body = healthService.getVersion();
 };
+getVersion.validationScheme = null;
 
 export default function installHealthRouter(parent: KoaRouter) {
   const router = new Router<BudgetAppState, BudgetAppContext>({ prefix: '/health' });

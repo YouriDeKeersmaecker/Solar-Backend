@@ -1,40 +1,21 @@
-import Koa from 'koa';
-import bodyParser from 'koa-bodyparser';
-import config from 'config';
-import koaCors from '@koa/cors';
-import { getLogger } from './core/logging';
-import installRest from './rest';
-import { initializeData } from './data';
-import type { BudgetAppContext, BudgetAppState } from './types/koa';
+import createServer from './createServer';
 
-const CORS_ORIGINS = config.get<string[]>('cors.origins');
-const CORS_MAX_AGE = config.get<number>('cors.maxAge');
+async function main() {
+  try {
+    const server = await createServer();
+    await server.start();
 
-async function main(): Promise<void> {
-  const app = new Koa<BudgetAppState, BudgetAppContext>();
-  app.use(koaCors({
-    origin: (ctx) => {
-      if (CORS_ORIGINS.indexOf(ctx.request.header.origin!) !== -1) {
-        return ctx.request.header.origin!;
-      }
-      return CORS_ORIGINS[0] || '';
-    },
-    allowHeaders: [
-      'Accept',
-      'Content-Type',
-      'Authorization',
-    ],
-    maxAge: CORS_MAX_AGE,
-  }));
+    async function onClose() {
+      await server.stop();
+      process.exit(0);
+    }
 
-  app.use(bodyParser());
-
-  await initializeData(); // 👈 4
-  
-  installRest(app);
-
-  app.listen(9000, () => {
-    getLogger().info('🚀 Server listening on http://127.0.0.1:9000');
-  });
+    process.on('SIGTERM', onClose);
+    process.on('SIGQUIT', onClose);
+  } catch (error) {
+    console.log('\n', error);
+    process.exit(-1);
+  }
 }
+
 main();

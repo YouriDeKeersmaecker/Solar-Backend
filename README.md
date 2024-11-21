@@ -2,9 +2,9 @@
 
 > Schrap hierboven eventueel wat niet past
 
-- Student: VOORNAAM NAAM
+- Student: Youri De Keersmaecker
 - Studentennummer: xxxxxxxxx
-- E-mailadres: <mailto:voornaam.naam@student.hogent.be>
+- E-mailadres: <youri.dekeersmaecker@student.hogent.be>
 
 ## Vereisten
 

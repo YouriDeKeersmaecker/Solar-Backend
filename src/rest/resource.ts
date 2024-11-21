@@ -11,30 +11,62 @@ import type {
   UpdateResourceResponse,
 } from '../types/resource';
 import type { IdParams } from '../types/common';
+import Joi from 'joi';
+import validate from '../core/validation';
 
 const getAllResources = async (ctx: KoaContext<GetAllResourcesResponse>) => {
   ctx.body = {
     items: await resourceService.getAll(),
   };
 };
+getAllResources.validationScheme = null;
 
 const createResource = async (ctx: KoaContext<CreateResourceResponse, void, CreateResourceRequest>) => {
   const newResource = await resourceService.create(ctx.request.body);
   ctx.status = 201;
   ctx.body = newResource;
 };
+createResource.validationScheme = {
+  body: {
+    name: Joi.string(),
+    hazardous: Joi.boolean(),
+    type: Joi.string(),
+    planetIds: Joi.array().items(Joi.number()),
+  },
+};
 
 const getResourceById = async (ctx: KoaContext<GetResourceByIdResponse, IdParams>) => {
   ctx.body = await resourceService.getById(Number(ctx.params.resourceId));
+};
+getResourceById.validationScheme = {
+  params: {
+    resourceId: Joi.number(),
+  },
 };
 
 const updateResource = async (ctx: KoaContext<UpdateResourceResponse, IdParams, UpdateResourceRequest>) => {
   ctx.body = await resourceService.updateById(Number(ctx.params.resourceId), ctx.request.body);
 };
+updateResource.validationScheme = {
+  params: {
+    resourceId: Joi.number(),
+  },
+  body: {
+    name: Joi.string(),
+    hazardous: Joi.boolean(),
+    type: Joi.string(),
+    planetIds: Joi.array().items(Joi.number()),
+  },
+};
 
 const deleteResource = async (ctx: KoaContext<void, IdParams>) => {
   await resourceService.deleteById(Number(ctx.params.resourceId));
   ctx.status = 204;
+};
+deleteResource.validationScheme = { 
+  params: {
+    resourceId: Joi.number(),
+  },
 };
 
 export default (parent: KoaRouter) => {
@@ -42,11 +74,11 @@ export default (parent: KoaRouter) => {
     prefix: '/resources',
   });
 
-  router.get('/', getAllResources);
-  router.post('/', createResource);
-  router.get('/:resourceId', getResourceById);
-  router.put('/:resourceId', updateResource);
-  router.delete('/:resourceId', deleteResource);
+  router.get('/', validate(getAllResources.validationScheme), getAllResources);
+  router.post('/', validate(createResource.validationScheme), createResource);
+  router.get('/:id', validate(getResourceById.validationScheme), getResourceById);
+  router.put('/:id', validate(updateResource.validationScheme), updateResource);
+  router.delete('/:id', validate(deleteResource.validationScheme), deleteResource);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

@@ -1,15 +1,11 @@
 // planet.ts
 import type { ListResponse } from './common';
-import type { System } from './system';
-import type { Resource } from './resource';
 
 export interface Planet {
   planetId: number;
   name: string;
   livable: boolean;
   oxygenLevels: number;
-  system: Pick<System, 'systemId' | 'name'>;
-  resources: Pick<Resource, 'resourceId' | 'name'>[];
 }
 
 export interface PlanetCreateInput {

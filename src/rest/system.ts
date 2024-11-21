@@ -11,18 +11,25 @@ import type {
   UpdateSystemResponse,
 } from '../types/system';
 import type { IdParams } from '../types/common';
+import Joi from 'joi';
+import validate from '../core/validation';
 
 const getAllSystems = async (ctx: KoaContext<GetAllSystemsResponse>) => {
   const systems = await systemService.getAll();
-  ctx.status = 201;
   ctx.body = {
     items: systems,
   };
 };
+getAllSystems.validationScheme = null;
 
 const getSystemById = async (ctx: KoaContext<GetSystemByIdResponse, IdParams>) => {
   const system = await systemService.getById(Number(ctx.params.systemId));
   ctx.body = system;
+};
+getSystemById.validationScheme = {
+  params: {
+    systemId: Joi.number().integer().positive(),
+  },
 };
 
 const createSystem = async (ctx: KoaContext<CreateSystemResponse, void, CreateSystemRequest>) => {
@@ -30,15 +37,31 @@ const createSystem = async (ctx: KoaContext<CreateSystemResponse, void, CreateSy
   ctx.status = 201;
   ctx.body = system;
 };
+createSystem.validationScheme = {
+  body: {
+    name: Joi.string().max(255),
+  },
+};
 
 const updateSystem = async (ctx: KoaContext<UpdateSystemResponse, IdParams, UpdateSystemRequest>) => {
   const system = await systemService.updateById(Number(ctx.params.systemId), ctx.request.body);
   ctx.body = system;
 };
+updateSystem.validationScheme = {
+  params: { systemId: Joi.number().integer().positive() },
+  body: {
+    name: Joi.string().max(255),
+  },
+};
 
 const deleteSystem = async (ctx: KoaContext<void, IdParams>) => {
   await systemService.deleteById(Number(ctx.params.systemId));
   ctx.status = 204;
+};
+deleteSystem.validationScheme = {
+  params: {
+    systemId: Joi.number().integer().positive(),
+  },
 };
 
 export default (parent: KoaRouter) => {
@@ -46,11 +69,11 @@ export default (parent: KoaRouter) => {
     prefix: '/systems',
   });
 
-  router.get('/', getAllSystems);
-  router.get('/:systemId', getSystemById);
-  router.post('/', createSystem);
-  router.put('/:systemId', updateSystem);
-  router.delete('/:systemId', deleteSystem);
+  router.get('/', validate(getAllSystems.validationScheme), getAllSystems);
+  router.get('/:systemId', validate(getSystemById.validationScheme), getSystemById);
+  router.post('/', validate(createSystem.validationScheme), createSystem);
+  router.put('/:systemId', validate(updateSystem.validationScheme), updateSystem);
+  router.delete('/:systemId', validate(deleteSystem.validationScheme), deleteSystem);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

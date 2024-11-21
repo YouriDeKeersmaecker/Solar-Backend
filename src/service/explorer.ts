@@ -1,6 +1,8 @@
 import { prisma } from '../data'; 
 import type { Explorer, ExplorerCreateInput, ExplorerUpdateInput } from '../types/explorer';
 import * as systemService from './system';
+import ServiceError from '../core/serviceError';
+import handleDBError from './_handleDBError';
 
 const EXPLORER_SELECT = {
   explorerId: true,
@@ -30,58 +32,59 @@ export const getById = async (explorerId: number): Promise<Explorer> => {
   });
 
   if (!explorer) {
-    throw new Error('No explorer with this explorerId exists');
+    throw ServiceError.notFound('No explorer with this explorerId exists');
   }
 
   return explorer;
 };
 
 export const create = async ({ name, height, weight, systemId }: ExplorerCreateInput): Promise<Explorer> => {
-  const existingSystem = await systemService.getById(systemId);
-
-  if (!existingSystem) {
-    throw new Error(`There is no system with id ${systemId}.`);
+  try {
+    await systemService.checkSystemExists(systemId);
+    return await prisma.explorer.create({
+      data: {
+        name,
+        height,
+        weight,
+        systemId,
+      },
+      select: EXPLORER_SELECT,
+    });
+  } catch (error) {
+    throw handleDBError(error);
   }
-
-  // Create a new explorer in the database
-  return prisma.explorer.create({
-    data: {
-      name,
-      height,
-      weight,
-      systemId,
-    },
-    select: EXPLORER_SELECT,
-  });
 };
 
 export const updateById = async (explorerId: number, {name, height, weight, systemId,
 }: ExplorerUpdateInput): Promise<Explorer> => {
-  const existingSystem = await systemService.getById(systemId);
-
-  if (!existingSystem) {
-    throw new Error(`There is no system with id ${systemId}.`);
+  try {
+    await systemService.checkSystemExists(systemId);
+    return await prisma.explorer.update({
+      where: {
+        explorerId, 
+      },
+      data: {
+        name,
+        height,
+        weight,
+        systemId, 
+      },
+      select: EXPLORER_SELECT,
+    });
+  } catch (error) {
+    throw handleDBError(error);
   }
-
-  return prisma.explorer.update({
-    where: {
-      explorerId, 
-    },
-    data: {
-      name,
-      height,
-      weight,
-      systemId, 
-    },
-    select: EXPLORER_SELECT,
-  });
 };
 
 export const deleteById = async (explorerId: number): Promise<void> => {
-  await prisma.explorer.delete({
-    where: {
-      explorerId,
-    },
-  });
+  try {
+    await prisma.explorer.delete({
+      where: {
+        explorerId,
+      },
+    });
+  } catch (error) {
+    throw handleDBError(error);
+  }
 };
 
