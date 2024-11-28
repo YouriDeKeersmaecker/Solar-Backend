@@ -1,5 +1,4 @@
 import ServiceError from '../core/serviceError';
-
 const handleDBError = (error: any) => {
   const { code = '', message } = error;
 
@@ -7,7 +6,7 @@ const handleDBError = (error: any) => {
     switch (true) {
       case message.includes('idx_place_name_unique'):
         throw ServiceError.validationFailed(
-          'A place with this name already exists',
+          'A explorer with this name already exists',
         );
       case message.includes('idx_user_email_unique'):
         throw ServiceError.validationFailed(
@@ -26,10 +25,8 @@ const handleDBError = (error: any) => {
         throw ServiceError.notFound('This place does not exist');
       case message.includes('transaction'):
         throw ServiceError.notFound('No transaction with this id exists');
-      case message.includes('place'):
-        throw ServiceError.notFound('No place with this id exists');
-      case message.includes('user'):
-        throw ServiceError.notFound('No user with this id exists');
+      case message.includes('explorer'):
+        throw ServiceError.notFound('No explorer with this explorerID exists');
     }
   }
 

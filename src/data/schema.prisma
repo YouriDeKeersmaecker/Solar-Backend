@@ -11,7 +11,7 @@ model Explorer {
   @@map("explorers") 
 
   explorerId Int      @id @default(autoincrement()) @db.UnsignedInt
-  name       String   @db.VarChar(255)
+  name       String   @unique(map: "idx_explorer_name_unique") @db.VarChar(255)
   height     Int      @db.UnsignedInt
   weight     Int      @db.UnsignedInt
   systemId   Int      @db.UnsignedInt
@@ -22,7 +22,7 @@ model System {
   @@map("systems")
 
   systemId    Int      @id @default(autoincrement()) @db.UnsignedInt
-  name        String   @db.VarChar(255)
+  name        String   @unique(map: "idx_system_name_unique") @db.VarChar(255)
   explorers   Explorer[]  
   planets     Planet[]    
   stars       Star[]      
@@ -32,7 +32,7 @@ model Star {
   @@map("stars") 
 
   starId   Int      @id @default(autoincrement()) @db.UnsignedInt
-  name     String   @db.VarChar(255)
+  name     String   @unique(map: "idx_star_name_unique") @db.VarChar(255)
   class    String   @db.VarChar(255)
   systemId Int      @db.UnsignedInt
   system  System   @relation(fields: [systemId], references: [systemId], onDelete: NoAction, onUpdate: NoAction, map: "fk_star_system") // Many-to-one relation with System
@@ -42,7 +42,7 @@ model Planet {
   @@map("planets")
 
   planetId      Int      @id @default(autoincrement()) @db.UnsignedInt
-  name          String   @db.VarChar(255)
+  name          String   @unique(map: "idx_planet_name_unique") @db.VarChar(255)
   livable       Boolean
   oxygenLevels  Int      @db.UnsignedTinyInt
   systemId      Int      @db.UnsignedInt
@@ -54,7 +54,7 @@ model Resource {
   @@map("resources")
 
   resourceId      Int                  @id @default(autoincrement()) @db.UnsignedInt
-  name            String               @db.VarChar(255)
+  name            String               @unique(map: "idx_resource_name_unique") @db.VarChar(255)
   hazardous       Boolean
   type            String               @db.VarChar(255)
   planets Planet[]     
