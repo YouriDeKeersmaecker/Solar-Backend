@@ -1,7 +1,9 @@
-/* import supertest from 'supertest';
+import supertest from 'supertest';
 import createServer from '../../src/createServer';
 import type { Server } from '../../src/createServer';
 import { prisma } from '../../src/data';
+//import star from '../../src/rest/star';
+//import planet from '../../src/rest/planet';
 //import system from '../../src/rest/system';
 
 const data = {
@@ -15,19 +17,37 @@ const data = {
       name: 'Andromeda',
     },
   ],
-  explorers: [
+  stars: [
     {
-      explorerId: 1,
-      name: 'John Doe',
-      height: 180,
-      weight: 75,
+      starId: 1,
+      name: 'Alpha Centauri',
+      class: 'G-type',
       systemId: 1,
     },
     {
-      explorerId: 2,
-      name: 'Jane Smith',
-      height: 165,
-      weight: 65,
+      starId: 2,
+      name: 'Betelgeuse',
+      class: 'Red Supergiant',
+      systemId: 2,
+    },
+  ],
+  planets: [
+    {
+      name: 'Earth',
+      livable: true,
+      oxygenLevels: 21,
+      systemId: 1,
+    },
+    {
+      name: 'Mars',
+      livable: false,
+      oxygenLevels: 0,
+      systemId: 1,
+    },
+    {
+      name: 'Proxima b',
+      livable: true,
+      oxygenLevels: 15,
       systemId: 2,
     },
   ],
@@ -35,10 +55,11 @@ const data = {
 
 const dataToDelete = {
   systems: [1, 2],
-  explorers: [1, 2],
+  stars: [1, 2],
+  planets: [1, 2, 3],
 };
 
-describe('Explorers', () => {
+describe('Systems', () => {
   let server: Server;
   let request: supertest.Agent;
 
@@ -51,47 +72,34 @@ describe('Explorers', () => {
     await server.stop();
   });
 
-  const url = '/api/explorers';
+  const url = '/api/systems';
 
-  describe('GET /api/explorers', () => {
+  describe('GET /api/systems', () => {
     beforeAll(async () => {
       await prisma.system.createMany({ data: data.systems });
-      await prisma.explorer.createMany({ data: data.explorers });
     });
 
     afterAll(async () => {
-      await prisma.explorer.deleteMany({ where: { explorerId: { in: dataToDelete.explorers } } });
       await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
     });
 
-    it('should 200 and return all explorers', async () => {
+    it('should 200 and return all systems', async () => {
       const response = await request.get(url);
 
       expect(response.statusCode).toBe(200);
       expect(response.body.items.length).toBe(2);
       expect(response.body.items).toEqual(expect.arrayContaining([
         {
-          explorerId: 1,
-          name: 'John Doe',
-          height: 180,
-          weight: 75,
-          system: {
-            systemId: 1,
-            name: 'Milky Way',
-          },
+          systemId: 1,
+          name: 'Milky Way',
         },
         {
-          explorerId: 2,
-          name: 'Jane Smith',
-          height: 165,
-          weight: 65,
-          system: {
-            systemId: 2,
-            name: 'Andromeda',
-          },
+          systemId: 2,
+          name: 'Andromeda',
         },
       ]));
     });
+
     it('should 400 when given an argument', async () => {
       const response = await request.get(`${url}?invalid=true`);
 
@@ -101,14 +109,16 @@ describe('Explorers', () => {
     }); 
   });
 
-  describe('GET /api/explorers/:explorerId', () => {
+  describe('GET /api/systems/:systemId', () => {
     beforeAll(async () => {
       await prisma.system.createMany({ data: data.systems });
-      await prisma.explorer.createMany({ data: data.explorers });
+      await prisma.star.createMany({ data: data.stars });
+      await prisma.planet.createMany({ data: data.planets });
     });
 
     afterAll(async () => {
-      await prisma.explorer.deleteMany({ where: { explorerId: { in: dataToDelete.explorers } } });
+      await prisma.star.deleteMany({ where: { starId: { in: dataToDelete.stars } } });
+      await prisma.planet.deleteMany({ where: { planetId: { in: dataToDelete.planets } } });
       await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
     });
 
@@ -117,38 +127,54 @@ describe('Explorers', () => {
 
       expect(response.statusCode).toBe(200);
       expect(response.body).toEqual({
-        explorerId: 1,
-        name: 'John Doe',
-        height: 180,
-        weight: 75,
-        system: {
-          systemId: 1,
-          name: 'Milky Way',
-        },
+        systemId: 1,
+        name: 'Milky Way',
+        stars: [
+          {
+            starId: 1,
+            name: 'Alpha Centauri',
+            class: 'G-type',
+          },
+        ],
+        planets: [
+          {
+            planetId: 1,
+            name: 'Earth',
+            livable: true,
+            oxygenLevels: 21,
+          },
+          {
+            planetId: 2,
+            name: 'Mars',
+            livable: false,
+            oxygenLevels: 0,
+          },
+        ],
+        
       });
     });
 
-    it('should 404 when requesting not existing explorer', async () => {
+    it('should 404 when requesting not existing system', async () => {
       const response = await request.get(`${url}/30`);
 
       expect(response.statusCode).toBe(404);
       expect(response.body).toMatchObject({
         code: 'NOT_FOUND',
-        message: 'No explorer with this explorerId exists',
+        message: 'No system with this systemId exists',
       });
       expect(response.body.stack).toBeTruthy();
     });
 
-    it('should 400 with invalid explorerId', async () => {
+    /*it('should 400 with invalid explorerId', async () => {
       const response = await request.get(`${url}/invalid`);
 
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.params).toHaveProperty('explorerId');
-    });
-  });
+    }); */
+  }); 
 
-  describe('POST /api/explorers', () => {
+  /* describe('POST /api/explorers', () => {
 
     const explorersToDelete: number[] = [];
     
@@ -409,5 +435,5 @@ describe('Explorers', () => {
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.params).toHaveProperty('explorerId');
     });
-  });  
-}); */
+  });   */
+});
