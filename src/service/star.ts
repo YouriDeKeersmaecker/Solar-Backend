@@ -7,7 +7,13 @@ import handleDBError from './_handleDBError';
 const STAR_SELECT = {
   starId: true,
   name: true,
-  class: true,
+  class: true,     
+  system: {
+    select: {
+      systemId: true,
+      name: true,
+    },
+  },
 };
 
 export const getAll = async (): Promise<Star[]> => {
@@ -27,7 +33,6 @@ export const getById = async (starId: number): Promise<Star> => {
   if (!star) {
     throw ServiceError.notFound('No star with this starId exists');
   }
-
   return star;
 };
 

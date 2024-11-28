@@ -75,9 +75,9 @@ export default (parent: KoaRouter) => {
 
   router.get('/', validate(getAllStars.validationScheme), getAllStars);
   router.post('/', validate(createStar.validationScheme), createStar);
-  router.get('/:id', validate(getStarById.validationScheme), getStarById);
-  router.put('/:id', validate(updateStar.validationScheme), updateStar);
-  router.delete('/:id', validate(deleteStar.validationScheme), deleteStar);
+  router.get('/:starId', validate(getStarById.validationScheme), getStarById);
+  router.put('/:starId', validate(updateStar.validationScheme), updateStar);
+  router.delete('/:starId', validate(deleteStar.validationScheme), deleteStar);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

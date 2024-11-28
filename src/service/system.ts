@@ -81,6 +81,6 @@ export const checkSystemExists = async (systemId: number) => {
   });
 
   if (count === 0) {
-    throw ServiceError.notFound('No system with this id exists');
+    throw ServiceError.notFound('No system with this systemId exists');
   }
 };

@@ -2,6 +2,7 @@ import supertest from 'supertest';
 import createServer from '../../src/createServer';
 import type { Server } from '../../src/createServer';
 import { prisma } from '../../src/data';
+//import system from '../../src/rest/system';
 
 const data = {
   systems: [
@@ -184,7 +185,12 @@ describe('Explorers', () => {
 
     it('should 400 for duplicate explorer name', async () => {
       const response = await request.post(url)
-        .send({ name: 'John Doe the 2nd' });
+        .send({
+          name: 'John Doe the 2nd',
+          height: 181,
+          weight: 76,
+          systemId: 1,
+        });
 
       expect(response.statusCode).toBe(400);
       expect(response.body).toMatchObject({
@@ -194,16 +200,12 @@ describe('Explorers', () => {
       expect(response.body.stack).toBeTruthy();
     }); 
 
-    /* it('should 400 when missing explorer', async () => {
-      const rsponse = await request.post(url)
+    it('should 400 when missing explorer name', async () => {
+      const response = await request.post(url)
         .send({ 
-          explorerId: 3,
           height: 181,
           weight: 76,
-          system: {
-            systemId: 1,
-            name: 'Milky Way',
-          },
+          system: 1,
         });
 
       expect(response.statusCode).toBe(400);
@@ -214,43 +216,198 @@ describe('Explorers', () => {
     it('should 400 when weight lower than one', async () => {
       const response = await request.post(url)
         .send({
-          explorerId: 3,
           name: 'John Doe the 2nd',
           height: 181,
+          weight: 0,
+          system: 1,
+        });
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.body).toHaveProperty('weight');
+    });
+
+    it('should 400 when height lower than one', async () => {
+      const response = await request.post(url)
+        .send({
+          name: 'John Doe the 2nd',
+          height: 0,
           weight: 76,
-          system: {
-            systemId: 1,
-            name: 'Milky Way',
-          },
+          system: 1,
         });
 
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.body).toHaveProperty('rating');
+      expect(response.body.details.body).toHaveProperty('height');
     });
 
-    it('should 400 when rating higher than five', async () => {
+    it('should 400 when system doesnt exist', async () => {
       const response = await request.post(url)
         .send({
-          name: 'The wrong place',
-          rating: 6,
+          name: 'John Doe the 3rd',
+          height: 10,
+          weight: 76,
+          systemId: 100,
         });
 
-      expect(response.statusCode).toBe(400);
-      expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.body).toHaveProperty('rating');
-    });
-
-    it('should 400 when rating is a decimal', async () => {
-      const response = await request.post(url)
-        .send({
-          name: 'The wrong place',
-          rating: 3.5,
-        });
-
-      expect(response.statusCode).toBe(400);
-      expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.body).toHaveProperty('rating');
-    });*/
+      expect(response.statusCode).toBe(404);
+      expect(response.body).toMatchObject({
+        code: 'NOT_FOUND',
+        message: 'No system with this id exists',
+      });
+    }); 
   }); 
+
+  describe('PUT /api/explorers/:explorerId', () => {
+    beforeAll(async () => {
+      await prisma.system.createMany({ data: data.systems });
+      await prisma.explorer.createMany({ data: data.explorers });
+    });
+  
+    afterAll(async () => {
+      await prisma.explorer.deleteMany({ where: { explorerId: { in: dataToDelete.explorers } } });
+      await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
+    });
+  
+    it('should 200 and return the updated explorer', async () => {
+      const response = await request.put(`${url}/1`)
+        .send({
+          name: 'Updated John Doe',
+          height: 185,
+          weight: 80,
+          systemId: 2,
+        });
+  
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toEqual({
+        explorerId: 1,
+        name: 'Updated John Doe',
+        height: 185,
+        weight: 80,
+        system: {
+          systemId: 2,
+          name: 'Andromeda',
+        },
+      });
+    });
+  
+    it('should 400 for duplicate explorer name', async () => {
+      const response = await request.put(`${url}/2`)
+        .send({
+          name: 'Updated John Doe',
+          height: 185,
+          weight: 80,
+          systemId: 2,
+        });
+  
+      expect(response.statusCode).toBe(400);
+      expect(response.body).toMatchObject({
+        code: 'VALIDATION_FAILED',
+        message: 'An explorer with this name already exists',
+      });
+      expect(response.body.stack).toBeTruthy();
+    });
+  
+    it('should 400 when missing name', async () => {
+      const response = await request.put(`${url}/1`)
+        .send({ height: 190, weight: 90 });
+  
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.body).toHaveProperty('name');
+    });
+  
+    it('should 400 when height lower than one', async () => {
+      const response = await request.put(`${url}/1`)
+        .send({
+          name: 'Invalid Explorer',
+          height: 0,
+          weight: 90,
+        });
+  
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.body).toHaveProperty('height');
+    });
+    
+    it('should 400 when weight lower than one', async () => {
+      const response = await request.put(`${url}/1`)
+        .send({
+          name: 'Invalid Explorer',
+          height: 181,
+          weight: 0,
+        });
+  
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.body).toHaveProperty('weight');
+    });
+
+    it('should 404 for non-existent explorer', async () => {
+      const response = await request.put(`${url}/99`)
+        .send({
+          name: 'Non-existent Explorer',
+          height: 170,
+          weight: 70,
+          systemId: 1,
+        });
+      expect(response.statusCode).toBe(404);
+      expect(response.body).toMatchObject({
+        code: 'NOT_FOUND',
+        message: 'No explorer with this explorerId exists',
+      });
+    });
+
+    it('should 404 for non-existent system', async () => {
+      const response = await request.put(`${url}/1`)
+        .send({
+          name: 'Wrong Explorer',
+          height: 170,
+          weight: 70,
+          systemId: 10,
+        });
+      expect(response.statusCode).toBe(404);
+      expect(response.body).toMatchObject({
+        code: 'NOT_FOUND',
+        message: 'No system with this systemId exists',
+      });
+    }); 
+  });
+  
+  describe('DELETE /api/explorers/:explorerId', () => {
+    beforeAll(async () => {
+      await prisma.system.createMany({ data: data.systems });
+      await prisma.explorer.create({ data: data.explorers[0]! });
+    });
+  
+    afterAll(async () => {
+      await prisma.explorer.deleteMany({ where: { explorerId: { in: dataToDelete.explorers } } });
+      await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
+    });
+  
+    it('should 204 and return nothing', async () => {
+      const response = await request.delete(`${url}/1`);
+  
+      expect(response.statusCode).toBe(204);
+      expect(response.body).toEqual({});
+    });
+  
+    it('should 404 when deleting a non-existent explorer', async () => {
+      const response = await request.delete(`${url}/99`);
+  
+      expect(response.statusCode).toBe(404);
+      expect(response.body).toMatchObject({
+        code: 'NOT_FOUND',
+        message: 'No explorer with this explorerId exists',
+      });
+    });
+  
+    it('should 400 for invalid explorerId', async () => {
+      const response = await request.delete(`${url}/invalid`);
+  
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.params).toHaveProperty('explorerId');
+    });
+  });  
 });
