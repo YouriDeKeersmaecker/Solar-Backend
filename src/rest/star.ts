@@ -50,7 +50,7 @@ const updateStar = async (ctx: KoaContext<UpdateStarResponse, IdParams, UpdateSt
   ctx.body = star;
 };
 updateStar.validationScheme = {
-  params: { systemId: Joi.number().integer().positive() },
+  params: { starId: Joi.number().integer().positive() },
   body: {
     name: Joi.string(),
     class: Joi.string(),

@@ -38,10 +38,10 @@ const handleDBError = (error: any) => {
         throw ServiceError.notFound('This system does not exist');
       case message.includes('explorer'):
         throw ServiceError.notFound('No explorer with this explorerId exists');        
-      case message.includes('system'):
-        throw ServiceError.notFound('No system with this systemId exists');
       case message.includes('star'):
         throw ServiceError.notFound('No star with this starId exists');
+      case message.includes('system'):
+        throw ServiceError.notFound('No system with this systemId exists');   
       case message.includes('planet'):
         throw ServiceError.notFound('No planet with this planetId exists');
       default:
