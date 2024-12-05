@@ -3,42 +3,71 @@ import * as explorerService from '../service/explorer';
 import type { BudgetAppContext, BudgetAppState } from '../types/koa';
 import type { KoaContext, KoaRouter } from '../types/koa';
 import type {
-  CreateExplorerRequest,
-  CreateExplorerResponse,
+  RegisterExplorerRequest,
   GetAllExplorersResponse,
   GetExplorerByIdResponse,
   UpdateExplorerRequest,
   UpdateExplorerResponse,
+  LoginResponse,
+  GetExplorerRequest,
 } from '../types/explorer';
 import type { IdParams } from '../types/common';
 import Joi from 'joi';
 import validate from '../core/validation';
+import { requireAuthentication, makeRequireRole, authDelay } from '../core/auth'; 
+import Role from '../core/roles'; 
+import type { Next } from 'koa';
+
+const checkExplorerId = (ctx: KoaContext<unknown, GetExplorerRequest>, next: Next) => {
+  const { explorerId, roles } = ctx.state.session;
+  const { explorerId : id } = ctx.params;
+
+  // You can only get our own data unless you're an admin
+  if (id !== 'me' && id !== explorerId && !roles.includes(Role.ADMIN)) {
+    return ctx.throw(
+      403,
+      'You are not allowed to view this explorer\'s information',
+      { code: 'FORBIDDEN' },
+    );
+  }
+  return next();
+};
 
 const getAllExplorers = async (ctx: KoaContext<GetAllExplorersResponse>) => {
-  ctx.body = {items: await explorerService.getAll()};
+  const explorers = await explorerService.getAll();
+  ctx.body = { items: explorers };
 };
 getAllExplorers.validationScheme = null;
 
-const createExplorer = async (ctx: KoaContext<CreateExplorerResponse, void, CreateExplorerRequest>) => {
-  const newExplorer = await explorerService.create(ctx.request.body);
-  ctx.status = 201;
-  ctx.body = newExplorer;
+const registerExplorer = async (ctx: KoaContext<LoginResponse, void, RegisterExplorerRequest>) => {
+  const token = await explorerService.register(ctx.request.body); 
+  ctx.status = 200;
+  ctx.body = { token };
 };
-createExplorer.validationScheme = {
+registerExplorer.validationScheme = {
   body: {
-    name: Joi.string(),
+    name: Joi.string().max(255),
     height: Joi.number().integer().positive(),
     weight: Joi.number().integer().positive(),
+    email: Joi.string().email(),
+    password: Joi.string().min(12).max(128),
     systemId: Joi.number().integer().positive(),
   },
 };
 
-const getExplorerById = async (ctx: KoaContext<GetExplorerByIdResponse, IdParams>) => {
-  ctx.body = await explorerService.getById(Number(ctx.params.explorerId));
+const getExplorerById = async (ctx: KoaContext<GetExplorerByIdResponse, GetExplorerRequest>) => {
+  const user = await explorerService.getById(
+    ctx.params.explorerId === 'me' ? ctx.state.session.explorerId : ctx.params.explorerId,
+  );
+  ctx.status = 200;
+  ctx.body = user;
 };
 getExplorerById.validationScheme = {
   params: {
-    explorerId: Joi.number().integer().positive(),
+    explorerId: Joi.alternatives().try(
+      Joi.number().integer().positive(),
+      Joi.string().valid('me'),
+    ),
   },
 };
 
@@ -70,11 +99,43 @@ export default (parent: KoaRouter) => {
     prefix: '/explorers',
   });
 
-  router.get('/', validate(getAllExplorers.validationScheme), getAllExplorers);
-  router.post('/', validate(createExplorer.validationScheme), createExplorer);
-  router.get('/:explorerId', validate(getExplorerById.validationScheme), getExplorerById);
-  router.put('/:explorerId', validate(updateExplorer.validationScheme), updateExplorer);
-  router.delete('/:explorerId', validate(deleteExplorer.validationScheme), deleteExplorer);
+  router.post(
+    '/',
+    authDelay,
+    validate(registerExplorer.validationScheme),
+    registerExplorer,
+  ); 
+
+  const requireAdmin = makeRequireRole(Role.ADMIN); 
+
+  router.get(
+    '/',
+    requireAuthentication, 
+    requireAdmin, 
+    validate(getAllExplorers.validationScheme),
+    getAllExplorers,
+  );
+  router.get(
+    '/:explorerId',
+    requireAuthentication, 
+    validate(getExplorerById.validationScheme),
+    checkExplorerId, 
+    getExplorerById,
+  );
+  router.put(
+    '/:explorerId',
+    requireAuthentication, 
+    validate(updateExplorer.validationScheme),
+    checkExplorerId,
+    updateExplorer,
+  );
+  router.delete(
+    '/:explorerId',
+    requireAuthentication, 
+    validate(deleteExplorer.validationScheme),
+    checkExplorerId,
+    deleteExplorer,
+  );
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

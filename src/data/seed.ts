@@ -1,8 +1,12 @@
 import { PrismaClient } from '@prisma/client';
+import { hashPassword } from '../core/password';
+import Role from '../core/roles';
 
 const prisma = new PrismaClient();
 
 async function main() {
+  const passwordHash = await hashPassword('12345678');
+
   await prisma.system.createMany({
     data: [
       {
@@ -10,6 +14,29 @@ async function main() {
       },
       {
         name: 'Andromeda',
+      },
+    ],
+  });
+
+  await prisma.explorer.createMany({
+    data: [
+      {
+        name: 'John Doe',
+        height: 180,
+        weight: 75,
+        email: 'youri.dekeersmaecker@hogent.be',
+        password_hash: passwordHash,
+        roles: JSON.stringify([Role.ADMIN,Role.USER]),
+        systemId: 1,
+      },
+      {
+        name: 'Jane Smith',
+        height: 165,
+        weight: 65,
+        email: 'youri.dekeersmaecke@hogent.be',
+        password_hash: passwordHash,
+        roles: JSON.stringify([Role.USER]),
+        systemId: 2,
       },
     ],
   });
@@ -111,23 +138,6 @@ async function main() {
         ],
       },
     },
-  });
-
-  await prisma.explorer.createMany({
-    data: [
-      {
-        name: 'John Doe',
-        height: 180,
-        weight: 75,
-        systemId: 1,
-      },
-      {
-        name: 'Jane Smith',
-        height: 165,
-        weight: 65,
-        systemId: 2,
-      },
-    ],
   });
 }
 

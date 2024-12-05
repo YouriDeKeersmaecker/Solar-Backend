@@ -13,6 +13,7 @@ import type {
 import type { IdParams } from '../types/common';
 import Joi from 'joi';
 import validate from '../core/validation';
+import { requireAuthentication } from '../core/auth';
 
 const getAllSystems = async (ctx: KoaContext<GetAllSystemsResponse>) => {
   const systems = await systemService.getAll();
@@ -68,6 +69,8 @@ export default (parent: KoaRouter) => {
   const router = new Router<BudgetAppState, BudgetAppContext>({
     prefix: '/systems',
   });
+
+  router.use(requireAuthentication);
 
   router.get('/', validate(getAllSystems.validationScheme), getAllSystems);
   router.get('/:systemId', validate(getSystemById.validationScheme), getSystemById);

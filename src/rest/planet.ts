@@ -13,6 +13,7 @@ import type {
 } from '../types/planet';
 import type { IdParams } from '../types/common';
 import validate from '../core/validation';
+import { requireAuthentication } from '../core/auth';
 
 const getAllPlanets = async (ctx: KoaContext<GetAllPlanetsResponse>) => {
   ctx.body = {
@@ -73,6 +74,8 @@ export default (parent: KoaRouter) => {
   const router = new Router<BudgetAppState, BudgetAppContext>({
     prefix: '/planets',
   });
+
+  router.use(requireAuthentication);
   
   router.get('/', validate(getAllPlanets.validationScheme), getAllPlanets);
   router.get('/:id', validate(getPlanetById.validationScheme), getPlanetById);

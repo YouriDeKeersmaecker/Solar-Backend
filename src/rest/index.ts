@@ -5,6 +5,7 @@ import installSystemRouter from './system';
 import installStarRouter from './star';
 import installResourceRouter from './resource';
 import installPlanetRouter from './planet';
+import installSessionRouter from './session';
 import type { BudgetAppContext, BudgetAppState, KoaApplication } from '../types/koa';
 
 export default (app: KoaApplication) => {
@@ -18,6 +19,7 @@ export default (app: KoaApplication) => {
   installStarRouter(router); 
   installResourceRouter(router); 
   installPlanetRouter(router); 
+  installSessionRouter(router);
 
   app.use(router.routes())
     .use(router.allowedMethods());

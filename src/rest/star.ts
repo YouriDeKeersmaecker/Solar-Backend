@@ -13,6 +13,7 @@ import type {
 import type { IdParams } from '../types/common';
 import Joi from 'joi';
 import validate from '../core/validation';
+import { requireAuthentication } from '../core/auth';
 
 const getAllStars = async (ctx: KoaContext<GetAllStarsResponse>) => {
   const stars = await starService.getAll();
@@ -72,6 +73,8 @@ export default (parent: KoaRouter) => {
   const router = new Router<BudgetAppState, BudgetAppContext>({
     prefix: '/stars',
   });
+
+  router.use(requireAuthentication);
 
   router.get('/', validate(getAllStars.validationScheme), getAllStars);
   router.post('/', validate(createStar.validationScheme), createStar);

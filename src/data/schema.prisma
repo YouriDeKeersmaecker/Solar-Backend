@@ -10,12 +10,15 @@ datasource db {
 model Explorer {
   @@map("explorers") 
 
-  explorerId Int      @id @default(autoincrement()) @db.UnsignedInt
-  name       String   @unique(map: "idx_explorer_name_unique") @db.VarChar(255)
-  height     Int      @db.UnsignedInt
-  weight     Int      @db.UnsignedInt
-  systemId   Int      @db.UnsignedInt
-  system     System   @relation(fields: [systemId], references: [systemId], onDelete: NoAction, onUpdate: NoAction, map: "fk_explorer_system") 
+  explorerId Int        @id @default(autoincrement()) @db.UnsignedInt
+  name       String     @unique(map: "idx_explorer_name_unique") @db.VarChar(255)
+  height     Int        @db.UnsignedInt
+  weight     Int        @db.UnsignedInt
+  email         String  @unique(map: "idx_explorer_email_unique") @db.VarChar(255)
+  password_hash String  @db.VarChar(255)
+  roles         Json
+  systemId   Int        @db.UnsignedInt
+  system     System     @relation(fields: [systemId], references: [systemId], onDelete: NoAction, onUpdate: NoAction, map: "fk_explorer_system") 
 }
 
 model System {

@@ -13,6 +13,7 @@ import type {
 import type { IdParams } from '../types/common';
 import Joi from 'joi';
 import validate from '../core/validation';
+import { requireAuthentication } from '../core/auth';
 
 const getAllResources = async (ctx: KoaContext<GetAllResourcesResponse>) => {
   ctx.body = {
@@ -73,6 +74,8 @@ export default (parent: KoaRouter) => {
   const router = new Router<BudgetAppState, BudgetAppContext>({
     prefix: '/resources',
   });
+
+  router.use(requireAuthentication);
 
   router.get('/', validate(getAllResources.validationScheme), getAllResources);
   router.post('/', validate(createResource.validationScheme), createResource);

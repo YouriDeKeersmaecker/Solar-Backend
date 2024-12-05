@@ -1,76 +1,201 @@
 import { prisma } from '../data'; 
-import type { Explorer, ExplorerCreateInput, ExplorerUpdateInput } from '../types/explorer';
+import type { Explorer, 
+  ExplorerUpdateInput,
+  PublicExplorer,
+  RegisterExplorerRequest } from '../types/explorer';
 import * as systemService from './system';
 import ServiceError from '../core/serviceError';
 import handleDBError from './_handleDBError';
+import { hashPassword, verifyPassword } from '../core/password'; 
+import config from 'config'; 
+import jwt from 'jsonwebtoken';
+import { getLogger } from '../core/logging'; 
+import { generateJWT, verifyJWT } from '../core/jwt';
+import type { SessionInfo } from '../types/auth'; 
 
-const EXPLORER_SELECT = {
-  explorerId: true,
-  name: true,
-  height: true,
-  weight: true,
-  system: {
-    select: {
-      systemId: true,
-      name: true,
+const makeExposedExplorer = ({ explorerId, name, email}: Explorer): PublicExplorer => ({
+  explorerId,
+  name,
+  email,
+});
+
+export const register = async ({
+  height,
+  weight,
+  name,
+  email, 
+  password, 
+  systemId,
+}: RegisterExplorerRequest): Promise<string> => {
+  try {
+    const passwordHash = await hashPassword(password);
+
+    const explorer = await prisma.explorer.create({
+      data: {
+        name,
+        height,
+        weight,
+        email,
+        password_hash: passwordHash,
+        roles: ['user'],
+        systemId,
+      },
+      include: {
+        system: { 
+          select: {
+            systemId: true,
+            name: true,
+          },
+        },
+      },
+    });
+
+    if (!explorer) {
+      throw ServiceError.internalServerError(
+        'An unexpected error occured when creating the explorer',
+      );
+    }
+
+    return await generateJWT(explorer);
+  } catch (error) {
+    throw handleDBError(error); 
+  }
+};
+
+export const login = async (
+  email: string,
+  password: string,
+): Promise<string> => {
+  const explorer = await prisma.explorer.findUnique({
+    where: { email },
+    include: {
+      system: {
+        select: {
+          systemId: true,
+          name: true,
+        },
+      },
     },
-  },
-};
-
-export const getAll = async (): Promise<Explorer[]> => {
-  return prisma.explorer.findMany({
-    select: EXPLORER_SELECT,
   });
+
+  if (!explorer) {
+    // DO NOT expose we don't know the user
+    throw ServiceError.unauthorized(
+      'The given email and password do not match',
+    );
+  }
+
+  const passwordValid = await verifyPassword(password, explorer.password_hash);
+
+  if (!passwordValid) {
+    // DO NOT expose we know the user but an invalid password was given
+    throw ServiceError.unauthorized(
+      'The given email and password do not match',
+    );
+  }
+
+  return await generateJWT(explorer); 
 };
 
-export const getById = async (explorerId: number): Promise<Explorer> => {
+export const checkAndParseSession = async (
+  authHeader?: string,
+): Promise<SessionInfo> => {
+  if (!authHeader) {
+    throw ServiceError.unauthorized('You need to be signed in');
+  }
+
+  if (!authHeader.startsWith('Bearer ')) {
+    throw ServiceError.unauthorized('Invalid authentication token');
+  }
+
+  const authToken = authHeader.substring(7);
+
+  try {
+    const { roles, sub } = await verifyJWT(authToken); 
+
+    return {
+      explorerId: Number(sub),
+      roles,
+    };
+  } catch (error: any) {
+    getLogger().error(error.message, { error });
+
+    if (error instanceof jwt.TokenExpiredError) {
+      throw ServiceError.unauthorized('The token has expired');
+    } else if (error instanceof jwt.JsonWebTokenError) {
+      throw ServiceError.unauthorized(
+        `Invalid authentication token: ${error.message}`,
+      );
+    } else {
+      throw ServiceError.unauthorized(error.message);
+    }
+  }
+};
+
+export const checkRole = (role: string, roles: string[]): void => {
+  const hasPermission = roles.includes(role); 
+
+  if (!hasPermission) {
+    throw ServiceError.forbidden(
+      'You are not allowed to view this part of the application',
+    );
+  }
+};
+
+export const getAll = async (): Promise<PublicExplorer[]> => {
+  const explorers = await prisma.explorer.findMany({
+    include: {
+      system: { 
+        select: {
+          systemId: true,
+          name: true,
+        },
+      },
+    },
+  });
+  return explorers.map(makeExposedExplorer);
+};
+
+export const getById = async (explorerId: number): Promise<PublicExplorer> => {
   const explorer = await prisma.explorer.findUnique({
     where: {
-      explorerId, 
+      explorerId,
     },
-    select: EXPLORER_SELECT,
+    include: {
+      system: {  
+        select: {
+          systemId: true,
+          name: true,  
+        },
+      },
+    },
   });
 
   if (!explorer) {
     throw ServiceError.notFound('No explorer with this explorerId exists');
   }
 
-  return explorer;
+  return makeExposedExplorer(explorer);
 };
 
-export const create = async ({ name, height, weight, systemId }: ExplorerCreateInput): Promise<Explorer> => {
+export const updateById = async (explorerId: number, changes: ExplorerUpdateInput): Promise<PublicExplorer> => {
   try {
-    await systemService.checkSystemExists(systemId);
-    return await prisma.explorer.create({
-      data: {
-        name,
-        height,
-        weight,
-        systemId,
-      },
-      select: EXPLORER_SELECT,
-    });
-  } catch (error) {
-    throw handleDBError(error);
-  }
-};
+    await systemService.checkSystemExists(changes.systemId);
 
-export const updateById = async (explorerId: number, {name, height, weight, systemId,
-}: ExplorerUpdateInput): Promise<Explorer> => {
-  try {
-    await systemService.checkSystemExists(systemId);
-    return await prisma.explorer.update({
+    const explorer =  await prisma.explorer.update({
       where: {
         explorerId, 
+      },include: {
+        system: {  
+          select: {
+            systemId: true,
+            name: true,  
+          },
+        },
       },
-      data: {
-        name,
-        height,
-        weight,
-        systemId, 
-      },
-      select: EXPLORER_SELECT,
+      data: changes,
     });
+    return makeExposedExplorer(explorer);
   } catch (error) {
     throw handleDBError(error);
   }
