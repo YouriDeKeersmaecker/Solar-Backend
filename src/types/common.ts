@@ -5,7 +5,7 @@ export interface ListResponse<T> {
 export interface IdParams {
   systemId?: number; 
   starId?: number;
-  explorerId?: number;
+  explorerId?: number | 'me';
   planetId?: number;
   resourceId?: number;
 }

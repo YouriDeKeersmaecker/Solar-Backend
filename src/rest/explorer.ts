@@ -22,7 +22,6 @@ const checkExplorerId = (ctx: KoaContext<unknown, GetExplorerRequest>, next: Nex
   const { explorerId, roles } = ctx.state.session;
   const { explorerId : id } = ctx.params;
 
-  // You can only get our own data unless you're an admin
   if (id !== 'me' && id !== explorerId && !roles.includes(Role.ADMIN)) {
     return ctx.throw(
       403,
@@ -45,14 +44,14 @@ const registerExplorer = async (ctx: KoaContext<LoginResponse, void, RegisterExp
   ctx.body = { token };
 };
 registerExplorer.validationScheme = {
-  body: {
+  body: Joi.object({
     name: Joi.string().max(255),
     height: Joi.number().integer().positive(),
     weight: Joi.number().integer().positive(),
     email: Joi.string().email(),
     password: Joi.string().min(12).max(128),
     systemId: Joi.number().integer().positive(),
-  },
+  }),
 };
 
 const getExplorerById = async (ctx: KoaContext<GetExplorerByIdResponse, GetExplorerRequest>) => {
@@ -72,9 +71,8 @@ getExplorerById.validationScheme = {
 };
 
 const updateExplorer = async (ctx: KoaContext<UpdateExplorerResponse, IdParams, UpdateExplorerRequest>) => {
-  const explorer = await explorerService.updateById(Number(ctx.params.explorerId), ctx.request.body);
+  ctx.body = await explorerService.updateById(Number(ctx.params.explorerId), ctx.request.body);
   ctx.status = 200;
-  ctx.body = explorer;
 };
 updateExplorer.validationScheme = {
   params: { explorerId: Joi.number().integer().positive() },
