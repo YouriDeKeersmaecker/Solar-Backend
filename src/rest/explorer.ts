@@ -72,7 +72,9 @@ getExplorerById.validationScheme = {
 };
 
 const updateExplorer = async (ctx: KoaContext<UpdateExplorerResponse, IdParams, UpdateExplorerRequest>) => {
-  ctx.body = await explorerService.updateById(Number(ctx.params.explorerId), ctx.request.body);
+  const explorer = await explorerService.updateById(Number(ctx.params.explorerId), ctx.request.body);
+  ctx.status = 200;
+  ctx.body = explorer;
 };
 updateExplorer.validationScheme = {
   params: { explorerId: Joi.number().integer().positive() },
@@ -80,6 +82,7 @@ updateExplorer.validationScheme = {
     name: Joi.string(),
     height: Joi.number().integer().positive(),
     weight: Joi.number().integer().positive(),
+    email: Joi.string(),
     systemId: Joi.number().integer().positive(),
   },
 };

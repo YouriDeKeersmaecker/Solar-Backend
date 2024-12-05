@@ -7,7 +7,6 @@ import * as systemService from './system';
 import ServiceError from '../core/serviceError';
 import handleDBError from './_handleDBError';
 import { hashPassword, verifyPassword } from '../core/password'; 
-import config from 'config'; 
 import jwt from 'jsonwebtoken';
 import { getLogger } from '../core/logging'; 
 import { generateJWT, verifyJWT } from '../core/jwt';
