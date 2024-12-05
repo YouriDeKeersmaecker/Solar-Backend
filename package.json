@@ -12,6 +12,7 @@
     "migrate:dev": "prisma migrate dev",
     "migrate:test": "env-cmd -f .env.test prisma migrate dev --skip-seed",
     "migrate:reset:test": "env-cmd -f .env.test prisma migrate reset --skip-seed",
+    "migrate:reset:data": "env-cmd -f .env prisma migrate reset --skip-seed",
     "build": "tsc",
     "lint": "eslint .",
     "test": "env-cmd -f .env.test jest --runInBand",

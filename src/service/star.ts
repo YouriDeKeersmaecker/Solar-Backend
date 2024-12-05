@@ -5,12 +5,12 @@ import ServiceError from '../core/serviceError';
 import handleDBError from './_handleDBError'; 
 
 const STAR_SELECT = {
-  starId: true,
+  id: true,
   name: true,
   class: true,     
   system: {
     select: {
-      systemId: true,
+      id: true,
       name: true,
     },
   },
@@ -22,10 +22,10 @@ export const getAll = async (): Promise<Star[]> => {
   });
 };
 
-export const getById = async (starId: number): Promise<Star> => {
+export const getById = async (id: number): Promise<Star> => {
   const star = await prisma.star.findUnique({
     where: {
-      starId,
+      id,
     },
     select: STAR_SELECT,
   });
@@ -39,16 +39,16 @@ export const getById = async (starId: number): Promise<Star> => {
 export const create = async ({ 
   name, 
   class: starClass, 
-  systemId,
+  id,
 }: StarCreateInput): Promise<Star> => {
 
   try {
-    await systemService.checkSystemExists(systemId);
+    await systemService.checkSystemExists(id);
     return await prisma.star.create({
       data: {
         name,
         class: starClass,
-        systemId,
+        id,
       },
       select: STAR_SELECT,
     });
@@ -57,17 +57,17 @@ export const create = async ({
   }
 };
 
-export const updateById = async (starId: number,{name, class: starClass, systemId}: StarUpdateInput): Promise<Star> => {
+export const updateById = async (id: number,{name, class: starClass, id}: StarUpdateInput): Promise<Star> => {
   try {
-    await systemService.checkSystemExists(systemId);
+    await systemService.checkSystemExists(id);
     return await prisma.star.update({
       where: {
-        starId,
+        id,
       },
       data: {
         name, 
         class: starClass,
-        systemId,
+        id,
       },
       select: STAR_SELECT,
     });
@@ -76,11 +76,11 @@ export const updateById = async (starId: number,{name, class: starClass, systemI
   }
 };
 
-export const deleteById = async (starId: number): Promise<void> => {
+export const deleteById = async (id: number): Promise<void> => {
   try {
     await prisma.star.delete({
       where: {
-        starId,
+        id,
       },
     });
   } catch (error) {

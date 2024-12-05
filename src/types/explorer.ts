@@ -1,16 +1,15 @@
-import type { ListResponse } from './common';
+import type { Entity, ListResponse } from './common';
 import type { System } from './system';
 import type { Prisma } from '@prisma/client';
 
-export interface Explorer {
-  explorerId: number;
+export interface Explorer extends Entity{
   name: string;
   height: number;
   weight: number;
   email: string;
   password_hash: string;
   roles: Prisma.JsonValue;
-  system: Pick<System, 'systemId' | 'name'>; 
+  system: Pick<System, 'id' | 'name'>; 
 }
 
 export interface ExplorerCreateInput {
@@ -32,11 +31,11 @@ export interface LoginResponse {
 }
 
 export interface GetExplorerRequest {
-  explorerId: number | 'me';
+  id: number | 'me';
 }
 
 export interface PublicExplorer extends 
-  Pick<Explorer, 'explorerId' | 'name' | 'email'> {}
+  Pick<Explorer, 'id' | 'name' | 'email'> {}
 
 export interface ExplorerUpdateInput extends 
   Pick<ExplorerCreateInput, 'name' | 'height' | 'weight' | 'email' | 'systemId'> {}

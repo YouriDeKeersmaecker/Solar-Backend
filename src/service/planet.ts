@@ -22,10 +22,10 @@ export const getAll = async (): Promise<Planet[]> => {
   return prisma.planet.findMany();
 };
 
-export const getById = async (planetId: number): Promise<Planet> => {
+export const getById = async (id: number): Promise<Planet> => {
   const planet = await prisma.planet.findUnique({
     where: {
-      planetId,
+      id,
     },
     select: PLANET_SELECT,
   });
@@ -64,7 +64,7 @@ export const create = async ({ name,
   } 
 };
 
-export const updateById = async (planetId: number, 
+export const updateById = async (id: number, 
   { name, 
     livable,
     oxygenLevels,
@@ -77,7 +77,7 @@ export const updateById = async (planetId: number,
 
     return await prisma.planet.update({
       where: {
-        planetId,
+        id,
       },
       data: {
         name,
@@ -95,11 +95,11 @@ export const updateById = async (planetId: number,
   }
 };
 
-export const deleteById = async (planetId: number): Promise<void> => {
+export const deleteById = async (id: number): Promise<void> => {
   try {
     await prisma.planet.delete({
       where: {
-        planetId,
+        id,
       },
     });
   } catch (error) {
@@ -107,16 +107,16 @@ export const deleteById = async (planetId: number): Promise<void> => {
   }
 };
 
-export const checkPlanetsExist = async (planetIds: number[]) => {
+export const checkPlanetsExist = async (ids: number[]) => {
   const count = await prisma.planet.count({
     where: {
       planetId: {
-        in: planetIds,
+        in: ids,
       },
     },
   });
 
-  if (count !== planetIds.length) {
+  if (count !== ids.length) {
     throw ServiceError.notFound('One or more planets with the provided IDs do not exist');
   }
 };

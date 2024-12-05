@@ -1,7 +1,6 @@
-import type { ListResponse } from './common';
+import type { Entity, ListResponse } from './common';
 
-export interface Star {
-  starId: number;
+export interface Star extends Entity{
   name: string;
   class: string;
 }
@@ -9,7 +8,7 @@ export interface Star {
 export interface StarCreateInput {
   name: string;
   class: string;
-  systemId: number;
+  ststemId: number;
 }
 
 export interface StarUpdateInput extends StarCreateInput {}

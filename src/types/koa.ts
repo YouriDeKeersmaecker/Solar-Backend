@@ -18,7 +18,6 @@ export interface BudgetAppContext<
   };
   params: Params;
 }
-
 export type KoaContext<
   ResponseBody = unknown,
   Params = unknown,

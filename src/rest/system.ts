@@ -24,12 +24,12 @@ const getAllSystems = async (ctx: KoaContext<GetAllSystemsResponse>) => {
 getAllSystems.validationScheme = null;
 
 const getSystemById = async (ctx: KoaContext<GetSystemByIdResponse, IdParams>) => {
-  const system = await systemService.getById(Number(ctx.params.systemId));
+  const system = await systemService.getById(Number(ctx.params.id));
   ctx.body = system;
 };
 getSystemById.validationScheme = {
   params: {
-    systemId: Joi.number().integer().positive(),
+    id: Joi.number().integer().positive(),
   },
 };
 
@@ -45,23 +45,23 @@ createSystem.validationScheme = {
 };
 
 const updateSystem = async (ctx: KoaContext<UpdateSystemResponse, IdParams, UpdateSystemRequest>) => {
-  const system = await systemService.updateById(Number(ctx.params.systemId), ctx.request.body);
+  const system = await systemService.updateById(Number(ctx.params.id), ctx.request.body);
   ctx.body = system;
 };
 updateSystem.validationScheme = {
-  params: { systemId: Joi.number().integer().positive() },
+  params: { id: Joi.number().integer().positive() },
   body: {
     name: Joi.string().max(255),
   },
 };
 
 const deleteSystem = async (ctx: KoaContext<void, IdParams>) => {
-  await systemService.deleteById(Number(ctx.params.systemId));
+  await systemService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
 };
 deleteSystem.validationScheme = {
   params: {
-    systemId: Joi.number().integer().positive(),
+    id: Joi.number().integer().positive(),
   },
 };
 
@@ -73,10 +73,10 @@ export default (parent: KoaRouter) => {
   router.use(requireAuthentication);
 
   router.get('/', validate(getAllSystems.validationScheme), getAllSystems);
-  router.get('/:systemId', validate(getSystemById.validationScheme), getSystemById);
+  router.get('/:id', validate(getSystemById.validationScheme), getSystemById);
   router.post('/', validate(createSystem.validationScheme), createSystem);
-  router.put('/:systemId', validate(updateSystem.validationScheme), updateSystem);
-  router.delete('/:systemId', validate(deleteSystem.validationScheme), deleteSystem);
+  router.put('/:id', validate(updateSystem.validationScheme), updateSystem);
+  router.delete('/:id', validate(deleteSystem.validationScheme), deleteSystem);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

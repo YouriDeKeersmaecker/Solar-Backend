@@ -1,8 +1,6 @@
-// planet.ts
-import type { ListResponse } from './common';
+import type { Entity, ListResponse } from './common';
 
-export interface Planet {
-  planetId: number;
+export interface Planet extends Entity{
   name: string;
   livable: boolean;
   oxygenLevels: number;

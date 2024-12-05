@@ -16,6 +16,12 @@ const config: Config = {
     '/node_modules/',
     '/build/package.json',  
   ],
+
+  collectCoverageFrom: [
+    './src/service/**/*.ts',
+    './src/rest/**/*.ts',
+  ],
+  coverageDirectory: '__tests__/coverage',
 };
 
 export default config;

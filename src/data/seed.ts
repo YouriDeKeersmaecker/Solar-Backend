@@ -24,19 +24,19 @@ async function main() {
         name: 'John Doe',
         height: 180,
         weight: 75,
-        email: 'youri.dekeersmaecker@hogent.be',
+        email: 'youri.dekeersmaecker@student.hogent.be',
         password_hash: passwordHash,
         roles: JSON.stringify([Role.ADMIN,Role.USER]),
-        systemId: 1,
+        system_id: 1,
       },
       {
         name: 'Jane Smith',
         height: 165,
         weight: 65,
-        email: 'youri.dekeersmaecke@hogent.be',
+        email: 'youri.dekeersmaecke@student.hogent.be',
         password_hash: passwordHash,
         roles: JSON.stringify([Role.USER]),
-        systemId: 2,
+        system_id: 2,
       },
     ],
   });
@@ -46,17 +46,17 @@ async function main() {
       {
         name: 'Alpha Centauri',
         class: 'G-type',
-        systemId: 1,
+        system_id: 1,
       },
       {
         name: 'Betelgeuse',
         class: 'Red Supergiant',
-        systemId: 2,
+        system_id: 2,
       },
       {
         name: 'Betelgeuse2',
         class: 'Red Supergiant',
-        systemId: 2,
+        system_id: 2,
       },
     ],
   });
@@ -67,19 +67,19 @@ async function main() {
         name: 'Earth',
         livable: true,
         oxygenLevels: 21,
-        systemId: 1,
+        system_id: 1,
       },
       {
         name: 'Mars',
         livable: false,
         oxygenLevels: 0,
-        systemId: 1,
+        system_id: 1,
       },
       {
         name: 'Proxima b',
         livable: true,
         oxygenLevels: 15,
-        systemId: 2,
+        system_id: 2,
       },
     ],
   });
@@ -105,36 +105,36 @@ async function main() {
   });
 
   await prisma.planet.update({
-    where: { planetId: 1  },
+    where: { id: 1  },
     data: {
       resources: {
         connect: [
-          { resourceId: 1 }, // Water
-          { resourceId: 2 }, // Iron
+          { id: 1 }, 
+          { id: 2 }, 
         ],
       },
     },
   });
 
   await prisma.planet.update({
-    where: { planetId: 2  },
+    where: { id: 2  },
     data: {
       resources: {
         connect: [
-          { resourceId: 1 }, // Water
-          { resourceId: 2 }, // Iron
+          { id: 1 }, 
+          { id: 2 }, 
         ],
       },
     },
   });
 
   await prisma.planet.update({
-    where: { planetId: 3  },
+    where: { id: 3  },
     data: {
       resources: {
         connect: [
-          { resourceId: 1 }, // Water
-          { resourceId: 3 }, // Methane
+          { id: 1 }, 
+          { id: 3 }, 
         ],
       },
     },

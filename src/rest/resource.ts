@@ -37,20 +37,20 @@ createResource.validationScheme = {
 };
 
 const getResourceById = async (ctx: KoaContext<GetResourceByIdResponse, IdParams>) => {
-  ctx.body = await resourceService.getById(Number(ctx.params.resourceId));
+  ctx.body = await resourceService.getById(Number(ctx.params.id));
 };
 getResourceById.validationScheme = {
   params: {
-    resourceId: Joi.number(),
+    id: Joi.number(),
   },
 };
 
 const updateResource = async (ctx: KoaContext<UpdateResourceResponse, IdParams, UpdateResourceRequest>) => {
-  ctx.body = await resourceService.updateById(Number(ctx.params.resourceId), ctx.request.body);
+  ctx.body = await resourceService.updateById(Number(ctx.params.id), ctx.request.body);
 };
 updateResource.validationScheme = {
   params: {
-    resourceId: Joi.number(),
+    id: Joi.number(),
   },
   body: {
     name: Joi.string(),
@@ -61,12 +61,12 @@ updateResource.validationScheme = {
 };
 
 const deleteResource = async (ctx: KoaContext<void, IdParams>) => {
-  await resourceService.deleteById(Number(ctx.params.resourceId));
+  await resourceService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
 };
 deleteResource.validationScheme = { 
   params: {
-    resourceId: Joi.number(),
+    id: Joi.number(),
   },
 };
 

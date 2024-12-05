@@ -21,10 +21,10 @@ export const getAll = async (): Promise<Resource[]> => {
   return prisma.resource.findMany();
 };
 
-export const getById = async (resourceId: number): Promise<Resource> => {
+export const getById = async (id: number): Promise<Resource> => {
   const resource = await prisma.resource.findUnique({
     where: {
-      resourceId,
+      id,
     },
     select: RESOURCE_SELECT,
   });
@@ -56,14 +56,14 @@ export const create = async ({ name, hazardous, type, planetIds }: ResourceCreat
   }
 };
 
-export const updateById = async (resourceId: number,
-  { name, hazardous, type, planetIds }: ResourceUpdateInput): Promise<Resource> => {
+export const updateById = async (id: number,
+  { name, hazardous, type, ids }: ResourceUpdateInput): Promise<Resource> => {
 
   try { 
-    await planetService.checkPlanetsExist(planetIds);
+    await planetService.checkPlanetsExist(ids);
     return await prisma.resource.update({
       where: {
-        resourceId,
+        id,
       },
       data: {
         name,
@@ -80,11 +80,11 @@ export const updateById = async (resourceId: number,
   }
 };
 
-export const deleteById = async (resourceId: number): Promise<void> => {
+export const deleteById = async (id: number): Promise<void> => {
   try {
     await prisma.resource.delete({
       where: {
-        resourceId,
+        id,
       },
     });
   } catch (error) {
@@ -92,16 +92,16 @@ export const deleteById = async (resourceId: number): Promise<void> => {
   }
 };
 
-export const checkResourcesExist = async (resourceIds: number[]) => {
+export const checkResourcesExist = async (ids: number[]) => {
   const count = await prisma.resource.count({
     where: {
-      resourceId: {
-        in: resourceIds,
+      id: {
+        in: ids,
       },
     },
   });
 
-  if (count !== resourceIds.length) {
+  if (count !== ids.length) {
     throw ServiceError.notFound('One or more planets with the provided IDs do not exist');
   }
 };

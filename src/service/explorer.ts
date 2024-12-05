@@ -1,8 +1,5 @@
 import { prisma } from '../data'; 
-import type { Explorer, 
-  ExplorerUpdateInput,
-  PublicExplorer,
-  RegisterExplorerRequest } from '../types/explorer';
+import type { Explorer, ExplorerUpdateInput, PublicExplorer, RegisterExplorerRequest } from '../types/explorer';
 import * as systemService from './system';
 import ServiceError from '../core/serviceError';
 import handleDBError from './_handleDBError';
@@ -11,9 +8,10 @@ import jwt from 'jsonwebtoken';
 import { getLogger } from '../core/logging'; 
 import { generateJWT, verifyJWT } from '../core/jwt';
 import type { SessionInfo } from '../types/auth'; 
+import Role from '../core/roles';
 
-const makeExposedExplorer = ({ explorerId, name, email}: Explorer): PublicExplorer => ({
-  explorerId,
+const makeExposedExplorer = ({ id, name, email}: Explorer): PublicExplorer => ({
+  id,
   name,
   email,
 });
@@ -36,7 +34,7 @@ export const register = async ({
         weight,
         email,
         password_hash: passwordHash,
-        roles: ['user'],
+        roles: [Role.USER],
         systemId,
       },
       include: {
@@ -155,10 +153,10 @@ export const getAll = async (): Promise<PublicExplorer[]> => {
   return explorers.map(makeExposedExplorer);
 };
 
-export const getById = async (explorerId: number): Promise<PublicExplorer> => {
+export const getById = async (id: number): Promise<PublicExplorer> => {
   const explorer = await prisma.explorer.findUnique({
     where: {
-      explorerId,
+      id,
     },
     include: {
       system: {  
@@ -177,13 +175,13 @@ export const getById = async (explorerId: number): Promise<PublicExplorer> => {
   return makeExposedExplorer(explorer);
 };
 
-export const updateById = async (explorerId: number, changes: ExplorerUpdateInput): Promise<PublicExplorer> => {
+export const updateById = async (id: number, changes: ExplorerUpdateInput): Promise<PublicExplorer> => {
   try {
     await systemService.checkSystemExists(changes.systemId);
 
     const explorer =  await prisma.explorer.update({
       where: {
-        explorerId, 
+        id, 
       },include: {
         system: {  
           select: {
@@ -200,11 +198,11 @@ export const updateById = async (explorerId: number, changes: ExplorerUpdateInpu
   }
 };
 
-export const deleteById = async (explorerId: number): Promise<void> => {
+export const deleteById = async (id: number): Promise<void> => {
   try {
     await prisma.explorer.delete({
       where: {
-        explorerId,
+        id,
       },
     });
   } catch (error) {

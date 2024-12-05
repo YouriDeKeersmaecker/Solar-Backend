@@ -37,11 +37,11 @@ createPlanet.validationScheme = {
 };
 
 const getPlanetById = async (ctx: KoaContext<GetPlanetByIdResponse, IdParams>) => {
-  ctx.body = await planetService.getById(Number(ctx.params.planetId));
+  ctx.body = await planetService.getById(Number(ctx.params.id));
 };
 getPlanetById.validationScheme = {
   params: {
-    planetId: Joi.number().integer().positive(),
+    id: Joi.number().integer().positive(),
   },
 };
 
@@ -61,12 +61,12 @@ updatePlanet.validationScheme = {
 };
 
 const deletePlanet = async (ctx: KoaContext<void, IdParams>) => {
-  await planetService.deleteById(Number(ctx.params.planetId));
+  await planetService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
 };
 deletePlanet.validationScheme = {
   params: {
-    planetId: Joi.number().integer().positive(),
+    id: Joi.number().integer().positive(),
   },
 };
 

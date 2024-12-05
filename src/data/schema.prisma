@@ -10,21 +10,21 @@ datasource db {
 model Explorer {
   @@map("explorers") 
 
-  explorerId Int        @id @default(autoincrement()) @db.UnsignedInt
+  id Int        @id @default(autoincrement()) @db.UnsignedInt
   name       String     @unique(map: "idx_explorer_name_unique") @db.VarChar(255)
   height     Int        @db.UnsignedInt
   weight     Int        @db.UnsignedInt
   email         String  @unique(map: "idx_explorer_email_unique") @db.VarChar(255)
   password_hash String  @db.VarChar(255)
   roles         Json
-  systemId   Int        @db.UnsignedInt
-  system     System     @relation(fields: [systemId], references: [systemId], onDelete: NoAction, onUpdate: NoAction, map: "fk_explorer_system") 
+  system_id   Int        @db.UnsignedInt
+  system     System     @relation(fields: [system_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_explorer_system") 
 }
 
 model System {
   @@map("systems")
 
-  systemId    Int      @id @default(autoincrement()) @db.UnsignedInt
+  id    Int      @id @default(autoincrement()) @db.UnsignedInt
   name        String   @unique(map: "idx_system_name_unique") @db.VarChar(255)
   explorers   Explorer[]  
   planets     Planet[]    
@@ -34,29 +34,29 @@ model System {
 model Star {
   @@map("stars") 
 
-  starId   Int      @id @default(autoincrement()) @db.UnsignedInt
+  id   Int      @id @default(autoincrement()) @db.UnsignedInt
   name     String   @unique(map: "idx_star_name_unique") @db.VarChar(255)
   class    String   @db.VarChar(255)
-  systemId Int      @db.UnsignedInt
-  system  System   @relation(fields: [systemId], references: [systemId], onDelete: NoAction, onUpdate: NoAction, map: "fk_star_system") // Many-to-one relation with System
+  system_id Int      @db.UnsignedInt
+  system  System   @relation(fields: [system_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_star_system") // Many-to-one relation with System
 }
 
 model Planet {
   @@map("planets")
 
-  planetId      Int      @id @default(autoincrement()) @db.UnsignedInt
+  id      Int      @id @default(autoincrement()) @db.UnsignedInt
   name          String   @unique(map: "idx_planet_name_unique") @db.VarChar(255)
   livable       Boolean
   oxygenLevels  Int      @db.UnsignedTinyInt
-  systemId      Int      @db.UnsignedInt
-  system        System   @relation(fields: [systemId], references: [systemId], onDelete: NoAction, onUpdate: NoAction, map: "fk_planet_system") // Many-to-one relation with System
+  system_id      Int      @db.UnsignedInt
+  system        System   @relation(fields: [system_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_planet_system") // Many-to-one relation with System
   resources     Resource[]  
 }
 
 model Resource {
   @@map("resources")
 
-  resourceId      Int                  @id @default(autoincrement()) @db.UnsignedInt
+  id      Int                  @id @default(autoincrement()) @db.UnsignedInt
   name            String               @unique(map: "idx_resource_name_unique") @db.VarChar(255)
   hazardous       Boolean
   type            String               @db.VarChar(255)

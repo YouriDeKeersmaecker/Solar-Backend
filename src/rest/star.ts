@@ -24,12 +24,12 @@ const getAllStars = async (ctx: KoaContext<GetAllStarsResponse>) => {
 getAllStars.validationScheme = null;
 
 const getStarById = async (ctx: KoaContext<GetStarByIdResponse, IdParams>) => {
-  const star = await starService.getById(Number(ctx.params.starId));
+  const star = await starService.getById(Number(ctx.params.id));
   ctx.body = star;
 };
 getStarById.validationScheme = {
   params: {
-    starId: Joi.number().integer().positive(),
+    id: Joi.number().integer().positive(),
   },
 };
 
@@ -51,7 +51,7 @@ const updateStar = async (ctx: KoaContext<UpdateStarResponse, IdParams, UpdateSt
   ctx.body = star;
 };
 updateStar.validationScheme = {
-  params: { starId: Joi.number().integer().positive() },
+  params: { id: Joi.number().integer().positive() },
   body: {
     name: Joi.string(),
     class: Joi.string(),
@@ -65,7 +65,7 @@ const deleteStar = async (ctx: KoaContext<void, IdParams>) => {
 };
 deleteStar.validationScheme = {
   params: {
-    starId: Joi.number().integer().positive(),
+    id: Joi.number().integer().positive(),
   },
 };
 
@@ -78,9 +78,9 @@ export default (parent: KoaRouter) => {
 
   router.get('/', validate(getAllStars.validationScheme), getAllStars);
   router.post('/', validate(createStar.validationScheme), createStar);
-  router.get('/:starId', validate(getStarById.validationScheme), getStarById);
-  router.put('/:starId', validate(updateStar.validationScheme), updateStar);
-  router.delete('/:starId', validate(deleteStar.validationScheme), deleteStar);
+  router.get('/:id', validate(getStarById.validationScheme), getStarById);
+  router.put('/:id', validate(updateStar.validationScheme), updateStar);
+  router.delete('/:id', validate(deleteStar.validationScheme), deleteStar);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

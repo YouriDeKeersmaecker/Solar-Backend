@@ -7,10 +7,10 @@ export const getAll = async (): Promise<System[]> => {
   return prisma.system.findMany();
 };
 
-export const getById = async (systemId: number): Promise<System> => {
+export const getById = async (id: number): Promise<System> => {
   const system = await prisma.system.findUnique({
     where: {
-      systemId,
+      id,
     },
     include: {
       stars: {
@@ -32,7 +32,7 @@ export const getById = async (systemId: number): Promise<System> => {
   });
 
   if (!system) {
-    throw ServiceError.notFound(`System with ID ${systemId} not found`);
+    throw ServiceError.notFound(`System with ID ${id} not found`);
   }
 
   return system;
@@ -48,11 +48,11 @@ export const create = async ({name}: SystemCreateInput): Promise<System> => {
   }
 };
 
-export const updateById = async (systemId: number, changes: SystemUpdateInput): Promise<System> => {
+export const updateById = async (id: number, changes: SystemUpdateInput): Promise<System> => {
   try {
     return await prisma.system.update({
       where: {
-        systemId,
+        id,
       },
       data: changes,
     });
@@ -61,11 +61,11 @@ export const updateById = async (systemId: number, changes: SystemUpdateInput): 
   }
 };
 
-export const deleteById = async (systemId: number): Promise<void> => {
+export const deleteById = async (id: number): Promise<void> => {
   try {
     await prisma.system.delete({
       where: {
-        systemId,
+        id,
       },
     });
   } catch (error) {
@@ -73,14 +73,14 @@ export const deleteById = async (systemId: number): Promise<void> => {
   }
 };
 
-export const checkSystemExists = async (systemId: number) => {
+export const checkSystemExists = async (id: number) => {
   const count = await prisma.system.count({
     where: {
-      systemId,
+      id,
     },
   });
 
   if (count === 0) {
-    throw ServiceError.notFound('No system with this systemId exists');
+    throw ServiceError.notFound('No system with this id exists');
   }
 };

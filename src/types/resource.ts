@@ -1,7 +1,6 @@
-import type { ListResponse } from './common';
+import type { Entity, ListResponse } from './common';
 
-export interface Resource {
-  resourceId: number; 
+export interface Resource extends Entity{
   name: string;
   hazardous: boolean;
   type: string;
@@ -11,7 +10,7 @@ export interface ResourceCreateInput {
   name: string;
   hazardous: boolean;
   type: string;
-  planetIds: number[];
+  ids: number[];
 }
 
 export interface ResourceUpdateInput extends ResourceCreateInput {}

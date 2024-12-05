@@ -20,7 +20,7 @@ import type { Next } from 'koa';
 
 const checkExplorerId = (ctx: KoaContext<unknown, GetExplorerRequest>, next: Next) => {
   const { explorerId, roles } = ctx.state.session;
-  const { explorerId : id } = ctx.params;
+  const { id } = ctx.params;
 
   if (id !== 'me' && id !== explorerId && !roles.includes(Role.ADMIN)) {
     return ctx.throw(
@@ -44,26 +44,26 @@ const registerExplorer = async (ctx: KoaContext<LoginResponse, void, RegisterExp
   ctx.body = { token };
 };
 registerExplorer.validationScheme = {
-  body: Joi.object({
+  body: {
     name: Joi.string().max(255),
     height: Joi.number().integer().positive(),
     weight: Joi.number().integer().positive(),
     email: Joi.string().email(),
     password: Joi.string().min(12).max(128),
     systemId: Joi.number().integer().positive(),
-  }),
+  },
 };
 
 const getExplorerById = async (ctx: KoaContext<GetExplorerByIdResponse, GetExplorerRequest>) => {
   const user = await explorerService.getById(
-    ctx.params.explorerId === 'me' ? ctx.state.session.explorerId : ctx.params.explorerId,
+    ctx.params.id === 'me' ? ctx.state.session.explorerId : ctx.params.id,
   );
   ctx.status = 200;
   ctx.body = user;
 };
 getExplorerById.validationScheme = {
   params: {
-    explorerId: Joi.alternatives().try(
+    id: Joi.alternatives().try(
       Joi.number().integer().positive(),
       Joi.string().valid('me'),
     ),
@@ -71,11 +71,11 @@ getExplorerById.validationScheme = {
 };
 
 const updateExplorer = async (ctx: KoaContext<UpdateExplorerResponse, IdParams, UpdateExplorerRequest>) => {
-  ctx.body = await explorerService.updateById(Number(ctx.params.explorerId), ctx.request.body);
+  ctx.body = await explorerService.updateById(Number(ctx.params.id), ctx.request.body);
   ctx.status = 200;
 };
 updateExplorer.validationScheme = {
-  params: { explorerId: Joi.number().integer().positive() },
+  params: { id: Joi.number().integer().positive() },
   body: {
     name: Joi.string(),
     height: Joi.number().integer().positive(),
@@ -86,12 +86,12 @@ updateExplorer.validationScheme = {
 };
 
 const deleteExplorer = async (ctx: KoaContext<void, IdParams>) => {
-  await explorerService.deleteById(Number(ctx.params.explorerId));
+  await explorerService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
 };
 deleteExplorer.validationScheme = {
   params: {
-    explorerId: Joi.number().integer().positive(),
+    id: Joi.number().integer().positive(),
   },
 };
 
@@ -127,14 +127,14 @@ export default (parent: KoaRouter) => {
     '/:explorerId',
     requireAuthentication, 
     validate(updateExplorer.validationScheme),
-    checkExplorerId,
+    //checkExplorerId,
     updateExplorer,
   );
   router.delete(
     '/:explorerId',
     requireAuthentication, 
     validate(deleteExplorer.validationScheme),
-    checkExplorerId,
+    //checkExplorerId,
     deleteExplorer,
   );
 

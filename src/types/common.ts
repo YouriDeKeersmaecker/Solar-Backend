@@ -1,11 +1,11 @@
+export interface Entity {
+  id: number;
+}
+
 export interface ListResponse<T> {
   items: T[];
 }
-  
+
 export interface IdParams {
-  systemId?: number; 
-  starId?: number;
-  explorerId?: number | 'me';
-  planetId?: number;
-  resourceId?: number;
+  id: number;
 }
