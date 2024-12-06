@@ -39,7 +39,6 @@ describe('Explorers', () => {
     
     it('should 400 when given an argument', async () => {
       const response = await request.get(`${url}?invalid=true`);
-      console.log(response.body);
 
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
@@ -99,10 +98,10 @@ describe('Explorers', () => {
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.params).toHaveProperty('id');
     });
-    testAuthHeader(() => request.get(url));
+    testAuthHeader(() => request.get(`${url}/1`));
   });
   
-/*   describe('POST /api/explorers', () => {
+  describe('POST /api/explorers', () => {
     afterAll(async () => {
       await prisma.explorer.deleteMany({
         where: {
@@ -114,97 +113,16 @@ describe('Explorers', () => {
       const response = await request.post(url)
         .send({
           name: 'New User',
+          height: 190,
+          weight: 80,
           email: 'new.user@hogent.be',
           password: '123456789101112',
-        });
-
-      expect(response.statusCode).toBe(201);
-      expect(response.body.explorerId).toBeTruthy();
-      expect(response.body.name).toBe('John Doe the 2nd');
-      expect(response.body.height).toBe(181);
-      expect(response.body.weight).toBe(76);
-      expect(response.body.system).toEqual({
-        systemId: 1,
-        name: 'Milky Way',
-      }); 
-
-      explorersToDelete.push(response.body.explorerId);
-    }); */
-
-    /* it('should 400 for duplicate explorer name', async () => {
-      const response = await request.post(url)
-        .send({
-          name: 'John Doe the 2nd',
-          height: 181,
-          weight: 76,
           systemId: 1,
-        });
+        }).set('Authorization', authHeader);;
 
-      expect(response.statusCode).toBe(400);
-      expect(response.body).toMatchObject({
-        code: 'VALIDATION_FAILED',
-        message: 'A explorer with this name already exists',
-      });
-      expect(response.body.stack).toBeTruthy();
+      expect(response.statusCode).toBe(200);
+      expect(response.body.token).toBeDefined();
     }); 
-
-    it('should 400 when missing explorer name', async () => {
-      const response = await request.post(url)
-        .send({ 
-          height: 181,
-          weight: 76,
-          system: 1,
-        });
-
-      expect(response.statusCode).toBe(400);
-      expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.body).toHaveProperty('name');
-    });
-
-    it('should 400 when weight lower than one', async () => {
-      const response = await request.post(url)
-        .send({
-          name: 'John Doe the 2nd',
-          height: 181,
-          weight: 0,
-          system: 1,
-        });
-
-      expect(response.statusCode).toBe(400);
-      expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.body).toHaveProperty('weight');
-    });
-
-    it('should 400 when height lower than one', async () => {
-      const response = await request.post(url)
-        .send({
-          name: 'John Doe the 2nd',
-          height: 0,
-          weight: 76,
-          system: 1,
-        });
-
-      expect(response.statusCode).toBe(400);
-      expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.body).toHaveProperty('height');
-    });
-
-    it('should 400 when system doesnt exist', async () => {
-      const response = await request.post(url)
-        .send({
-          name: 'John Doe the 3rd',
-          height: 10,
-          weight: 76,
-          systemId: 100,
-        });
-
-      expect(response.statusCode).toBe(404);
-      expect(response.body).toMatchObject({
-        code: 'NOT_FOUND',
-        message: 'No system with this id exists',
-      });
-    }); */ 
-    testAuthHeader(() => request.get(`${url}/1`));
   }); 
 
   /*  describe('PUT /api/explorers/:explorerId', () => {
