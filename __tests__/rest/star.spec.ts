@@ -295,40 +295,35 @@ describe('Stars', () => {
     testAuthHeader(() => request.put(`${url}/1`));
   });
   
-  /* describe('DELETE /api/stars/:starId', () => {
+  describe('DELETE /api/stars/:id', () => {
     beforeAll(async () => {
-      await prisma.system.createMany({ data: data.systems });
       await prisma.star.create({ data: data.stars[0]! });
     });
   
-    afterAll(async () => {
-      await prisma.star.deleteMany({ where: { starId: { in: dataToDelete.stars } } });
-      await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
-    });
-  
     it('should 204 and return nothing', async () => {
-      const response = await request.delete(`${url}/1`);
+      const response = await request.delete(`${url}/1`).set('Authorization', authHeader);
   
       expect(response.statusCode).toBe(204);
       expect(response.body).toEqual({});
     });
   
     it('should 404 when deleting a non-existent star', async () => {
-      const response = await request.delete(`${url}/99`);
+      const response = await request.delete(`${url}/99`).set('Authorization', authHeader);
   
       expect(response.statusCode).toBe(404);
       expect(response.body).toMatchObject({
         code: 'NOT_FOUND',
-        message: 'No star with this starId exists',
+        message: 'No star with this id exists',
       });
     });
   
-    it('should 400 for invalid starId', async () => {
-      const response = await request.delete(`${url}/invalid`);
+    it('should 400 for invalid star id', async () => {
+      const response = await request.delete(`${url}/invalid`).set('Authorization', authHeader);
   
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.params).toHaveProperty('starId');
-    });
-  });  */
+      expect(response.body.details.params).toHaveProperty('id');
+    }); 
+    testAuthHeader(() => request.delete(`${url}/1`));
+  });  
 });
