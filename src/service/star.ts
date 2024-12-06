@@ -31,7 +31,7 @@ export const getById = async (id: number): Promise<Star> => {
   });
 
   if (!star) {
-    throw ServiceError.notFound('No star with this starId exists');
+    throw ServiceError.notFound('No star with this id exists');
   }
   return star;
 };
@@ -39,16 +39,16 @@ export const getById = async (id: number): Promise<Star> => {
 export const create = async ({ 
   name, 
   class: starClass, 
-  id,
+  systemId,
 }: StarCreateInput): Promise<Star> => {
 
   try {
-    await systemService.checkSystemExists(id);
+    await systemService.checkSystemExists(systemId);
     return await prisma.star.create({
       data: {
         name,
         class: starClass,
-        id,
+        system_id: systemId,
       },
       select: STAR_SELECT,
     });
@@ -57,7 +57,7 @@ export const create = async ({
   }
 };
 
-export const updateById = async (id: number,{name, class: starClass, id}: StarUpdateInput): Promise<Star> => {
+export const updateById = async (id: number,{name, class: starClass, systemId}: StarUpdateInput): Promise<Star> => {
   try {
     await systemService.checkSystemExists(id);
     return await prisma.star.update({
@@ -67,7 +67,7 @@ export const updateById = async (id: number,{name, class: starClass, id}: StarUp
       data: {
         name, 
         class: starClass,
-        id,
+        system_id: systemId,
       },
       select: STAR_SELECT,
     });

@@ -5,13 +5,13 @@ import handleDBError from './_handleDBError';
 import * as planetService from './planet';
 
 const RESOURCE_SELECT = {
-  resourceId: true,
+  id: true,
   name: true,
   hazardous: true,
   type: true,
   planets: {
     select: {
-      planetId: true,
+      id: true,
       name: true,
     },
   },
@@ -46,7 +46,7 @@ export const create = async ({ name, hazardous, type, planetIds }: ResourceCreat
         hazardous,
         type,
         planets: {
-          connect: planetIds.map((planetId) => ({planetId })),
+          connect: planetIds.map((planetId) => ({ id: planetId })),
         },
       },
       select: RESOURCE_SELECT,
@@ -57,10 +57,10 @@ export const create = async ({ name, hazardous, type, planetIds }: ResourceCreat
 };
 
 export const updateById = async (id: number,
-  { name, hazardous, type, ids }: ResourceUpdateInput): Promise<Resource> => {
+  { name, hazardous, type, planetIds }: ResourceUpdateInput): Promise<Resource> => {
 
   try { 
-    await planetService.checkPlanetsExist(ids);
+    await planetService.checkPlanetsExist(planetIds);
     return await prisma.resource.update({
       where: {
         id,
@@ -70,7 +70,7 @@ export const updateById = async (id: number,
         hazardous,
         type,
         planets: {
-          connect: planetIds.map((planetId) => ({planetId })),
+          connect: planetIds.map((planetId) => ({id: planetId})),
         },
       },
       select: RESOURCE_SELECT,

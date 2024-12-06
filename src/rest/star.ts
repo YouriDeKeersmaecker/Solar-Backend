@@ -47,7 +47,7 @@ createStar.validationScheme = {
 };
 
 const updateStar = async (ctx: KoaContext<UpdateStarResponse, IdParams, UpdateStarRequest>) => {
-  const star = await starService.updateById(Number(ctx.params.starId), ctx.request.body);
+  const star = await starService.updateById(Number(ctx.params.id), ctx.request.body);
   ctx.body = star;
 };
 updateStar.validationScheme = {
@@ -60,7 +60,7 @@ updateStar.validationScheme = {
 };
 
 const deleteStar = async (ctx: KoaContext<void, IdParams>) => {
-  await starService.deleteById(Number(ctx.params.starId));
+  await starService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
 };
 deleteStar.validationScheme = {

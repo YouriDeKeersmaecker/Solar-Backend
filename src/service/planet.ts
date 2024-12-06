@@ -6,13 +6,13 @@ import * as systemService from './system';
 import * as resourceService from './resource';
 
 const PLANET_SELECT = {
-  planetId: true,
+  id: true,
   name: true,
   livable: true,
   oxygenLevels: true,
   resources: {
     select: {
-      resourceId: true,
+      id: true,
       name: true,
     },
   },
@@ -30,7 +30,7 @@ export const getById = async (id: number): Promise<Planet> => {
     select: PLANET_SELECT,
   });
   if (!planet) {
-    throw ServiceError.notFound('No planet with this planetId exists');
+    throw ServiceError.notFound('No planet with this id exists');
   }
 
   return planet;
@@ -51,9 +51,9 @@ export const create = async ({ name,
         name,
         livable,
         oxygenLevels,
-        systemId,
+        system_id: systemId,
         resources: {
-          connect: resourceIds.map((resourceId) => ({ resourceId })),
+          connect: resourceIds.map((resourceId) => ({ id: resourceId })),
         },
       },
       select: PLANET_SELECT,
@@ -83,9 +83,9 @@ export const updateById = async (id: number,
         name,
         livable,
         oxygenLevels,
-        systemId,
+        system_id: systemId,
         resources: {
-          connect: resourceIds.map((resourceId) => ({ resourceId })),
+          connect: resourceIds.map((resourceId) => ({ id: resourceId })),
         },   
       },
       select: PLANET_SELECT,
@@ -110,7 +110,7 @@ export const deleteById = async (id: number): Promise<void> => {
 export const checkPlanetsExist = async (ids: number[]) => {
   const count = await prisma.planet.count({
     where: {
-      planetId: {
+      id: {
         in: ids,
       },
     },

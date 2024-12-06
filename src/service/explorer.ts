@@ -35,12 +35,12 @@ export const register = async ({
         email,
         password_hash: passwordHash,
         roles: [Role.USER],
-        systemId,
+        system_id: systemId,
       },
       include: {
         system: { 
           select: {
-            systemId: true,
+            id: true,
             name: true,
           },
         },
@@ -68,7 +68,7 @@ export const login = async (
     include: {
       system: {
         select: {
-          systemId: true,
+          id: true,
           name: true,
         },
       },
@@ -144,7 +144,7 @@ export const getAll = async (): Promise<PublicExplorer[]> => {
     include: {
       system: { 
         select: {
-          systemId: true,
+          id: true,
           name: true,
         },
       },
@@ -161,7 +161,7 @@ export const getById = async (id: number): Promise<PublicExplorer> => {
     include: {
       system: {  
         select: {
-          systemId: true,
+          id: true,
           name: true,  
         },
       },
@@ -169,7 +169,7 @@ export const getById = async (id: number): Promise<PublicExplorer> => {
   });
 
   if (!explorer) {
-    throw ServiceError.notFound('No explorer with this explorerId exists');
+    throw ServiceError.notFound('No explorer with this id exists');
   }
 
   return makeExposedExplorer(explorer);
@@ -185,7 +185,7 @@ export const updateById = async (id: number, changes: ExplorerUpdateInput): Prom
       },include: {
         system: {  
           select: {
-            systemId: true,
+            id: true,
             name: true,  
           },
         },

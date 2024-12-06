@@ -46,11 +46,11 @@ getPlanetById.validationScheme = {
 };
 
 const updatePlanet = async (ctx: KoaContext<UpdatePlanetResponse, IdParams, UpdatePlanetRequest>) => {
-  ctx.body = await planetService.updateById(Number(ctx.params.planetId), ctx.request.body);
+  ctx.body = await planetService.updateById(Number(ctx.params.id), ctx.request.body);
 };
 updatePlanet.validationScheme = {
   params: {
-    planetId: Joi.number().integer().positive(),
+    id: Joi.number().integer().positive(),
   },
   body: {
     name: Joi.string(),

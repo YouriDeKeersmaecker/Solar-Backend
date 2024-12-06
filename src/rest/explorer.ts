@@ -117,24 +117,24 @@ export default (parent: KoaRouter) => {
     getAllExplorers,
   );
   router.get(
-    '/:explorerId',
+    '/:id',
     requireAuthentication, 
     validate(getExplorerById.validationScheme),
     checkExplorerId, 
     getExplorerById,
   );
   router.put(
-    '/:explorerId',
+    '/:id',
     requireAuthentication, 
     validate(updateExplorer.validationScheme),
-    //checkExplorerId,
+    checkExplorerId,
     updateExplorer,
   );
   router.delete(
-    '/:explorerId',
+    '/:id',
     requireAuthentication, 
     validate(deleteExplorer.validationScheme),
-    //checkExplorerId,
+    checkExplorerId,
     deleteExplorer,
   );
 

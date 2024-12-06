@@ -10,7 +10,7 @@ export interface ResourceCreateInput {
   name: string;
   hazardous: boolean;
   type: string;
-  ids: number[];
+  planetIds: number[];
 }
 
 export interface ResourceUpdateInput extends ResourceCreateInput {}

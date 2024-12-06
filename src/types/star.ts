@@ -8,7 +8,7 @@ export interface Star extends Entity{
 export interface StarCreateInput {
   name: string;
   class: string;
-  ststemId: number;
+  systemId: number;
 }
 
 export interface StarUpdateInput extends StarCreateInput {}

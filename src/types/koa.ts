@@ -18,16 +18,18 @@ export interface BudgetAppContext<
   };
   params: Params;
 }
+
 export type KoaContext<
   ResponseBody = unknown,
   Params = unknown,
   RequestBody = unknown,
   Query = unknown,
-> = ParameterizedContext<
-  BudgetAppState,
-  BudgetAppContext<Params, RequestBody, Query>,
-  ResponseBody
->;
+> 
+  = ParameterizedContext<
+    BudgetAppState,
+    BudgetAppContext<Params, RequestBody, Query>,
+    ResponseBody
+  >;
 
 export interface KoaApplication extends Application<BudgetAppState, BudgetAppContext> {}
 

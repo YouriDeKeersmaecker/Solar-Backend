@@ -15,14 +15,14 @@ export const getById = async (id: number): Promise<System> => {
     include: {
       stars: {
         select: {
-          starId: true,
+          id: true,
           name: true,
           class: true,
         },
       },
       planets: {
         select: {
-          planetId: true,
+          id: true,
           name: true,
           livable: true,
           oxygenLevels: true,
