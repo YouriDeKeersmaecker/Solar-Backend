@@ -1,31 +1,19 @@
-/* import supertest from 'supertest';
-import createServer from '../../src/createServer';
-import type { Server } from '../../src/createServer';
-import { prisma } from '../../src/data';
-//import star from '../../src/rest/star';
-//import planet from '../../src/rest/planet';
-//import system from '../../src/rest/system';
+import type supertest from 'supertest';
+//import { prisma } from '../../src/data';
+import withServer from '../helpers/withServer';
+import { login } from '../helpers/login';
+import testAuthHeader from '../helpers/testAuthHeader';
 
-const data = {
-  systems: [
-    {
-      systemId: 1,
-      name: 'Milky Way',
-    },
-    {
-      systemId: 2,
-      name: 'Andromeda',
-    },
-  ],
+/* const data = {
   stars: [
     {
-      starId: 1,
+      id: 1,
       name: 'Alpha Centauri',
       class: 'G-type',
       systemId: 1,
     },
     {
-      starId: 2,
+      id: 2,
       name: 'Betelgeuse',
       class: 'Red Supergiant',
       systemId: 2,
@@ -33,95 +21,75 @@ const data = {
   ],
   planets: [
     {
+      id: 1,
       name: 'Earth',
       livable: true,
       oxygenLevels: 21,
       systemId: 1,
     },
     {
+      id: 2,
       name: 'Mars',
       livable: false,
       oxygenLevels: 0,
       systemId: 1,
     },
     {
+      id: 3,
       name: 'Proxima b',
       livable: true,
       oxygenLevels: 15,
       systemId: 2,
     },
   ],
-};
+}; */
 
-const dataToDelete = {
-  systems: [1, 2],
+/* const dataToDelete = {
   stars: [1, 2],
   planets: [1, 2, 3],
-};
+}; */
 
 describe('Systems', () => {
-  let server: Server;
   let request: supertest.Agent;
+  let authHeader: string;
 
+  withServer((r) => (request = r));
+  
   beforeAll(async () => {
-    server = await createServer();
-    request = supertest(server.getApp().callback());
-  });
-
-  afterAll(async () => {
-    await server.stop();
+    authHeader = await login(request);
   });
 
   const url = '/api/systems';
 
   describe('GET /api/systems', () => {
-    beforeAll(async () => {
-      await prisma.system.createMany({ data: data.systems });
-    });
-
-    afterAll(async () => {
-      await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
-    });
-
     it('should 200 and return all systems', async () => {
-      const response = await request.get(url);
+      const response = await request.get(url).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(200);
       expect(response.body.items.length).toBe(2);
       expect(response.body.items).toEqual(expect.arrayContaining([
         {
-          systemId: 1,
+          id: 1,
           name: 'Milky Way',
         },
         {
-          systemId: 2,
+          id: 2,
           name: 'Andromeda',
         },
       ]));
     });
 
     it('should 400 when given an argument', async () => {
-      const response = await request.get(`${url}?invalid=true`);
+      const response = await request.get(`${url}?invalid=true`).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.query).toHaveProperty('invalid');
     }); 
+    testAuthHeader(() => request.get(url));
   });
 
-  describe('GET /api/systems/:systemId', () => {
-    beforeAll(async () => {
-      await prisma.system.createMany({ data: data.systems });
-      await prisma.star.createMany({ data: data.stars });
-      await prisma.planet.createMany({ data: data.planets });
-    });
-
-    afterAll(async () => {
-      await prisma.star.deleteMany({ where: { starId: { in: dataToDelete.stars } } });
-      await prisma.planet.deleteMany({ where: { planetId: { in: dataToDelete.planets } } });
-      await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
-    });
-
+  /* describe('GET /api/systems/:systemId', () => {
     it('should 200 and return the requested explorer', async () => {
       const response = await request.get(`${url}/1`);
 
@@ -165,14 +133,14 @@ describe('Systems', () => {
       expect(response.body.stack).toBeTruthy();
     });
 
-    /*it('should 400 with invalid explorerId', async () => {
+    it('should 400 with invalid explorerId', async () => {
       const response = await request.get(`${url}/invalid`);
 
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.params).toHaveProperty('explorerId');
     }); 
-  }); 
+  });  */
 
   /* describe('POST /api/explorers', () => {
 
@@ -435,5 +403,5 @@ describe('Systems', () => {
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.params).toHaveProperty('explorerId');
     });
-  });   
-}); */
+  });*/ 
+}); 
