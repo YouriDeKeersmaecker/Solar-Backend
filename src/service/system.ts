@@ -30,9 +30,9 @@ export const getById = async (id: number): Promise<System> => {
       },
     },
   });
-
+  
   if (!system) {
-    throw ServiceError.notFound(`System with ID ${id} not found`);
+    throw ServiceError.notFound('No system with this id exists');
   }
 
   return system;

@@ -1,22 +1,22 @@
 import type supertest from 'supertest';
-//import { prisma } from '../../src/data';
+import { prisma } from '../../src/data';
 import withServer from '../helpers/withServer';
 import { login } from '../helpers/login';
 import testAuthHeader from '../helpers/testAuthHeader';
 
-/* const data = {
+const data = {
   stars: [
     {
       id: 1,
       name: 'Alpha Centauri',
       class: 'G-type',
-      systemId: 1,
+      system_id: 1,
     },
     {
       id: 2,
       name: 'Betelgeuse',
       class: 'Red Supergiant',
-      systemId: 2,
+      system_id: 2,
     },
   ],
   planets: [
@@ -25,29 +25,29 @@ import testAuthHeader from '../helpers/testAuthHeader';
       name: 'Earth',
       livable: true,
       oxygenLevels: 21,
-      systemId: 1,
+      system_id: 1,
     },
     {
       id: 2,
       name: 'Mars',
       livable: false,
       oxygenLevels: 0,
-      systemId: 1,
+      system_id: 1,
     },
     {
       id: 3,
       name: 'Proxima b',
       livable: true,
       oxygenLevels: 15,
-      systemId: 2,
+      system_id: 2,
     },
   ],
-}; */
+};
 
-/* const dataToDelete = {
+const dataToDelete = {
   stars: [1, 2],
   planets: [1, 2, 3],
-}; */
+};
 
 describe('Systems', () => {
   let request: supertest.Agent;
@@ -89,30 +89,40 @@ describe('Systems', () => {
     testAuthHeader(() => request.get(url));
   });
 
-  /* describe('GET /api/systems/:systemId', () => {
+  describe('GET /api/systems/:id', () => {
+    beforeAll(async () => {
+      await prisma.star.createMany({ data: data.stars });
+      await prisma.planet.createMany({ data: data.planets });
+    });
+
+    afterAll(async () => {
+      await prisma.star.deleteMany({ where: { id: { in: dataToDelete.stars } } });
+      await prisma.planet.deleteMany({ where: { id: { in: dataToDelete.planets } } });
+    });
+
     it('should 200 and return the requested explorer', async () => {
-      const response = await request.get(`${url}/1`);
+      const response = await request.get(`${url}/1`).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(200);
       expect(response.body).toEqual({
-        systemId: 1,
+        id: 1,
         name: 'Milky Way',
         stars: [
           {
-            starId: 1,
+            id: 1,
             name: 'Alpha Centauri',
             class: 'G-type',
           },
         ],
         planets: [
           {
-            planetId: 1,
+            id: 1,
             name: 'Earth',
             livable: true,
             oxygenLevels: 21,
           },
           {
-            planetId: 2,
+            id: 2,
             name: 'Mars',
             livable: false,
             oxygenLevels: 0,
@@ -123,24 +133,25 @@ describe('Systems', () => {
     });
 
     it('should 404 when requesting not existing system', async () => {
-      const response = await request.get(`${url}/30`);
+      const response = await request.get(`${url}/30`).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(404);
       expect(response.body).toMatchObject({
         code: 'NOT_FOUND',
-        message: 'No system with this systemId exists',
+        message: 'No system with this id exists',
       });
       expect(response.body.stack).toBeTruthy();
     });
 
-    it('should 400 with invalid explorerId', async () => {
-      const response = await request.get(`${url}/invalid`);
+    it('should 400 with invalid id', async () => {
+      const response = await request.get(`${url}/invalid`).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.params).toHaveProperty('explorerId');
-    }); 
-  });  */
+      expect(response.body.details.params).toHaveProperty('id');
+    });  
+    testAuthHeader(() => request.get(`${url}/1`));
+  });  
 
   /* describe('POST /api/explorers', () => {
 
