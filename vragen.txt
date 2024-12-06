@@ -1,0 +1,15 @@
+router.put(
+    '/:id',
+    validate(updateExplorer.validationScheme),
+    requireAuthentication, 
+    checkExplorerId,
+    updateExplorer,
+  );
+   it('should 400 with invalid user id (and admin user requesting)', async () => {
+      const response = await request.get(`${url}/invalid`).set('Authorization', adminAuthHeader);
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.params).toHaveProperty('id');
+    });
+volgorde? 

@@ -111,22 +111,22 @@ export default (parent: KoaRouter) => {
 
   router.get(
     '/',
+    validate(getAllExplorers.validationScheme),
     requireAuthentication, 
     requireAdmin, 
-    validate(getAllExplorers.validationScheme),
     getAllExplorers,
   );
   router.get(
     '/:id',
-    requireAuthentication, 
     validate(getExplorerById.validationScheme),
+    requireAuthentication, 
     checkExplorerId, 
     getExplorerById,
   );
   router.put(
     '/:id',
-    requireAuthentication, 
     validate(updateExplorer.validationScheme),
+    requireAuthentication, 
     checkExplorerId,
     updateExplorer,
   );

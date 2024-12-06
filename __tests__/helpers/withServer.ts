@@ -28,6 +28,7 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
     await prisma.explorer.createMany({
       data: [
         {
+          id: 1,
           name: 'John Doe',
           height: 180,
           weight: 75,
@@ -37,6 +38,7 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
           system_id: 1,
         },
         {
+          id: 2,
           name: 'Jane Smith',
           height: 165,
           weight: 65,
