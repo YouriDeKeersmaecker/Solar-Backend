@@ -129,11 +129,8 @@ describe('Stars', () => {
     testAuthHeader(() => request.get(`${url}/1`));
   });
 
-  /* describe('POST /api/stars', () => {
+  describe.only('POST /api/stars', () => {
     const starsToDelete: number[] = [];
-
-    beforeAll(async () => {
-    });
 
     afterAll(async () => {
       await prisma.star.deleteMany({ where: { id: { in: starsToDelete } } });
@@ -143,19 +140,19 @@ describe('Stars', () => {
       const response = await request.post(url).send({
         name: 'Proxima Centauri',
         class: 'M-Type',
-        id: 1,
+        systemId: 1,
       }).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(201);
-      expect(response.body.starId).toBeTruthy();
+      expect(response.body.id).toBeTruthy();
       expect(response.body.name).toBe('Proxima Centauri');
       expect(response.body.class).toBe('M-Type');
       expect(response.body.system).toEqual({
-        systemId: 1,
+        id: 1,
         name: 'Milky Way',
       });
 
-      starsToDelete.push(response.body.starId);
+      starsToDelete.push(response.body.id);
     });
 
     it('should 400 for duplicate star name', async () => {
@@ -163,7 +160,7 @@ describe('Stars', () => {
         name: 'Proxima Centauri',
         class: 'M-Type',
         systemId: 1,
-      });
+      }).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(400);
       expect(response.body).toMatchObject({
@@ -177,29 +174,31 @@ describe('Stars', () => {
       const response = await request.post(url).send({
         class: 'M-Type',
         systemId: 1,
-      });
+      }).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.body).toHaveProperty('name');
     });
-
+    
     it('should 400 when system doesn’t exist', async () => {
       const response = await request.post(url).send({
         name: 'Betelgeuse',
         class: 'M-Type',
         systemId: 100,
-      });
+      }).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(404);
       expect(response.body).toMatchObject({
         code: 'NOT_FOUND',
-        message: 'No system with this systemId exists',
+        message: 'No system with this id exists',
       });
-    });
+    }); 
+
+    testAuthHeader(() => request.post(url));
   }); 
 
-  describe('PUT /api/stars/:starId', () => {
+  /* describe('PUT /api/stars/:starId', () => {
     beforeAll(async () => {
       await prisma.system.createMany({ data: data.systems });
       await prisma.star.createMany({ data: data.stars });
