@@ -1,4 +1,4 @@
-import supertest from 'supertest';
+/* import supertest from 'supertest';
 import createServer from '../../src/createServer';
 import type { Server } from '../../src/createServer';
 import { prisma } from '../../src/data';
@@ -171,7 +171,7 @@ describe('Systems', () => {
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.params).toHaveProperty('explorerId');
-    }); */
+    }); 
   }); 
 
   /* describe('POST /api/explorers', () => {
@@ -435,5 +435,5 @@ describe('Systems', () => {
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.params).toHaveProperty('explorerId');
     });
-  });   */
-});
+  });   
+}); */

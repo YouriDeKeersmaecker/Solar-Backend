@@ -33,7 +33,7 @@ export const generateJWT = async (Explorer: Explorer): Promise<string> => {
     expiresIn: Math.floor(JWT_EXPIRATION_INTERVAL),
     audience: JWT_AUDIENCE,
     issuer: JWT_ISSUER,
-    subject: `${Explorer.explorerId}`,
+    subject: `${Explorer.id}`,
   };
 
   return asyncJwtSign(tokenData, JWT_SECRET, signOptions);

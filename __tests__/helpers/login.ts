@@ -2,7 +2,7 @@ import type supertest from 'supertest';
 
 export const login = async (supertest: supertest.Agent): Promise<string> => {
   const response = await supertest.post('/api/sessions').send({
-    email: 'youri.dekeersmaecker@student.hogent.be',
+    email: 'youri.dekeersmaecke@student.hogent.be',
     password: '12345678',
   });
 

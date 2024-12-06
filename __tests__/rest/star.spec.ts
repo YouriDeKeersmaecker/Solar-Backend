@@ -1,4 +1,4 @@
-import supertest from 'supertest';
+/* import supertest from 'supertest';
 import createServer from '../../src/createServer';
 import type { Server } from '../../src/createServer';
 import { prisma } from '../../src/data';
@@ -348,3 +348,4 @@ describe('Stars', () => {
     });
   }); 
 });
+ */

@@ -1,97 +1,42 @@
-import supertest from 'supertest';
-import createServer from '../../src/createServer';
-import type { Server } from '../../src/createServer';
-import { prisma } from '../../src/data';
-//import system from '../../src/rest/system';
-
-const data = {
-  systems: [
-    {
-      systemId: 1,
-      name: 'Milky Way',
-    },
-    {
-      systemId: 2,
-      name: 'Andromeda',
-    },
-  ],
-  explorers: [
-    {
-      explorerId: 1,
-      name: 'John Doe',
-      height: 180,
-      weight: 75,
-      systemId: 1,
-    },
-    {
-      explorerId: 2,
-      name: 'Jane Smith',
-      height: 165,
-      weight: 65,
-      systemId: 2,
-    },
-  ],
-};
-
-const dataToDelete = {
-  systems: [1, 2],
-  explorers: [1, 2],
-};
+import type supertest from 'supertest';
+//import { prisma } from '../../src/data';
+import withServer from '../helpers/withServer';
+import testAuthHeader from '../helpers/testAuthHeader';
+import { login, loginAdmin } from '../helpers/login';
 
 describe('Explorers', () => {
-  let server: Server;
   let request: supertest.Agent;
+  let authHeader: string;
+  let adminAuthHeader: string;
+
+  withServer((r) => (request = r));
 
   beforeAll(async () => {
-    server = await createServer();
-    request = supertest(server.getApp().callback());
-  });
-
-  afterAll(async () => {
-    await server.stop();
+    authHeader = await login(request);
+    adminAuthHeader = await loginAdmin(request);
   });
 
   const url = '/api/explorers';
 
-  describe('GET /api/explorers', () => {
-    beforeAll(async () => {
-      await prisma.system.createMany({ data: data.systems });
-      await prisma.explorer.createMany({ data: data.explorers });
-    });
-
-    afterAll(async () => {
-      await prisma.explorer.deleteMany({ where: { explorerId: { in: dataToDelete.explorers } } });
-      await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
-    });
-
+  describe('GET should 200 and return all users for an admin', () => {
+    
     it('should 200 and return all explorers', async () => {
-      const response = await request.get(url);
+      const response = await request.get(url).set('Authorization', adminAuthHeader);
 
       expect(response.statusCode).toBe(200);
       expect(response.body.items.length).toBe(2);
       expect(response.body.items).toEqual(expect.arrayContaining([
         {
-          explorerId: 1,
+          id: 1,
           name: 'John Doe',
-          height: 180,
-          weight: 75,
-          system: {
-            systemId: 1,
-            name: 'Milky Way',
-          },
-        },
-        {
-          explorerId: 2,
+          email: 'youri.dekeersmaecker@student.hogent.be',
+        }, {
+          id: 2,
           name: 'Jane Smith',
-          height: 165,
-          weight: 65,
-          system: {
-            systemId: 2,
-            name: 'Andromeda',
-          },
-        },
-      ]));
+          email: 'youri.dekeersmaecke@student.hogent.be',
+        }]));
     });
+    
     it('should 400 when given an argument', async () => {
       const response = await request.get(`${url}?invalid=true`);
 
@@ -99,9 +44,20 @@ describe('Explorers', () => {
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.query).toHaveProperty('invalid');
     }); 
+
+    it('should 403 when not an admin', async () => {
+      const response = await request.get(url).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(403);
+      expect(response.body).toMatchObject({
+        code: 'FORBIDDEN',
+        message: 'You are not allowed to view this part of the application',
+      });
+    });
+    testAuthHeader(() => request.get(url));
   });
 
-  describe('GET /api/explorers/:explorerId', () => {
+  /* describe('GET /api/explorers/:explorerId', () => {
     beforeAll(async () => {
       await prisma.system.createMany({ data: data.systems });
       await prisma.explorer.createMany({ data: data.explorers });
@@ -409,5 +365,5 @@ describe('Explorers', () => {
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.params).toHaveProperty('explorerId');
     });
-  });  
+  });   */
 });

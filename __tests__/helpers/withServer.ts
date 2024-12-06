@@ -15,11 +15,11 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
     await prisma.system.createMany({ 
       data:  [
         {
-          systemId: 1,
+          id: 1,
           name: 'Milky Way',
         },
         {
-          systemId: 2,
+          id: 2,
           name: 'Andromeda',
         },
       ],
@@ -31,19 +31,19 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
           name: 'John Doe',
           height: 180,
           weight: 75,
-          email: 'youri.dekeersmaecker@hogent.be',
+          email: 'youri.dekeersmaecker@student.hogent.be',
           password_hash: passwordHash,
           roles: JSON.stringify([Role.ADMIN,Role.USER]),
-          systemId: 1,
+          system_id: 1,
         },
         {
           name: 'Jane Smith',
           height: 165,
           weight: 65,
-          email: 'youri.dekeersmaecke@hogent.be',
+          email: 'youri.dekeersmaecke@student.hogent.be',
           password_hash: passwordHash,
           roles: JSON.stringify([Role.USER]),
-          systemId: 2,
+          system_id: 2,
         },
       ],
     });
@@ -52,9 +52,8 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
   });
 
   afterAll(async () => {
-    await prisma.system.deleteMany();
     await prisma.explorer.deleteMany();
-    await prisma.star.deleteMany();
+    await prisma.system.deleteMany();
 
     await server.stop();
   });
