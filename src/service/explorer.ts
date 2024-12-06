@@ -1,6 +1,5 @@
 import { prisma } from '../data'; 
 import type { Explorer, ExplorerUpdateInput, PublicExplorer, RegisterExplorerRequest } from '../types/explorer';
-import * as systemService from './system';
 import ServiceError from '../core/serviceError';
 import handleDBError from './_handleDBError';
 import { hashPassword, verifyPassword } from '../core/password'; 
@@ -177,20 +176,27 @@ export const getById = async (id: number): Promise<PublicExplorer> => {
 
 export const updateById = async (id: number, changes: ExplorerUpdateInput): Promise<PublicExplorer> => {
   try {
-    await systemService.checkSystemExists(changes.systemId);
-
-    const explorer =  await prisma.explorer.update({
+    const explorer = await prisma.explorer.update({
       where: {
-        id, 
-      },include: {
-        system: {  
+        id,
+      },
+      data: {
+        name: changes.name,
+        height: changes.height,
+        weight: changes.weight,
+        email: changes.email,
+        system: {
+          connect: { id: changes.systemId }, // Correct way to update the relation
+        },
+      },
+      include: {
+        system: {
           select: {
             id: true,
-            name: true,  
+            name: true,
           },
         },
       },
-      data: changes,
     });
     return makeExposedExplorer(explorer);
   } catch (error) {

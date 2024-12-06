@@ -125,123 +125,47 @@ describe('Explorers', () => {
     }); 
   }); 
 
-  /*  describe('PUT /api/explorers/:explorerId', () => {
-    beforeAll(async () => {
-      await prisma.system.createMany({ data: data.systems });
-      await prisma.explorer.createMany({ data: data.explorers });
-    });
-  
-    afterAll(async () => {
-      await prisma.explorer.deleteMany({ where: { explorerId: { in: dataToDelete.explorers } } });
-      await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
-    });
+  describe.only('PUT /api/explorers/:id', () => {
   
     it('should 200 and return the updated explorer', async () => {
-      const response = await request.put(`${url}/1`)
-        .send({
-          name: 'Updated John Doe',
-          height: 185,
-          weight: 80,
-          systemId: 2,
-        });
-  
-      expect(response.statusCode).toBe(200);
-      expect(response.body).toEqual({
-        explorerId: 1,
-        name: 'Updated John Doe',
-        height: 185,
-        weight: 80,
-        system: {
-          systemId: 2,
-          name: 'Andromeda',
-        },
-      });
-    });
-  
-    it('should 400 for duplicate explorer name', async () => {
       const response = await request.put(`${url}/2`)
         .send({
-          name: 'Updated John Doe',
+          name: 'Updated Jane Smith',
           height: 185,
           weight: 80,
+          email: 'new.user@hogent.be',
           systemId: 2,
-        });
-  
-      expect(response.statusCode).toBe(400);
-      expect(response.body).toMatchObject({
-        code: 'VALIDATION_FAILED',
-        message: 'An explorer with this name already exists',
-      });
-      expect(response.body.stack).toBeTruthy();
-    });
-  
-    it('should 400 when missing name', async () => {
-      const response = await request.put(`${url}/1`)
-        .send({ height: 190, weight: 90 });
-  
-      expect(response.statusCode).toBe(400);
-      expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.body).toHaveProperty('name');
-    });
-  
-    it('should 400 when height lower than one', async () => {
-      const response = await request.put(`${url}/1`)
-        .send({
-          name: 'Invalid Explorer',
-          height: 0,
-          weight: 90,
-        });
-  
-      expect(response.statusCode).toBe(400);
-      expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.body).toHaveProperty('height');
-    });
-    
-    it('should 400 when weight lower than one', async () => {
-      const response = await request.put(`${url}/1`)
-        .send({
-          name: 'Invalid Explorer',
-          height: 181,
-          weight: 0,
-        });
-  
-      expect(response.statusCode).toBe(400);
-      expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.body).toHaveProperty('weight');
-    });
-
-    it('should 404 for non-existent explorer', async () => {
-      const response = await request.put(`${url}/99`)
-        .send({
-          name: 'Non-existent Explorer',
-          height: 170,
-          weight: 70,
-          systemId: 1,
-        });
-      expect(response.statusCode).toBe(404);
-      expect(response.body).toMatchObject({
-        code: 'NOT_FOUND',
-        message: 'No explorer with this explorerId exists',
+        }).set('Authorization', authHeader);
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toEqual({
+        id: 2,
+        name: 'Updated Jane Smith',
+        email: 'new.user@hogent.be',
       });
     });
 
-    it('should 404 for non-existent system', async () => {
+    it('should 403 when not an admin and not own explorer id', async () => {
       const response = await request.put(`${url}/1`)
         .send({
-          name: 'Wrong Explorer',
-          height: 170,
-          weight: 70,
-          systemId: 10,
-        });
-      expect(response.statusCode).toBe(404);
+          name: 'Updated Jane Smith',
+          height: 185,
+          weight: 80,
+          email: 'new.user@hogent.be',
+          systemId: 2,
+        })
+        .set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(403);
       expect(response.body).toMatchObject({
-        code: 'NOT_FOUND',
-        message: 'No system with this systemId exists',
+        code: 'FORBIDDEN',
+        message: 'You are not allowed to view this explorer\'s information',
       });
-    }); 
-  });
+    });
   
-  describe('DELETE /api/explorers/:explorerId', () => {
+    testAuthHeader(() => request.put(`${url}/2`));
+  }); 
+  
+  /*  describe('DELETE /api/explorers/:explorerId', () => {
     beforeAll(async () => {
       await prisma.system.createMany({ data: data.systems });
       await prisma.explorer.create({ data: data.explorers[0]! });

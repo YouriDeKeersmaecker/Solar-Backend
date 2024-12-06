@@ -125,8 +125,8 @@ export default (parent: KoaRouter) => {
   );
   router.put(
     '/:id',
-    validate(updateExplorer.validationScheme),
-    requireAuthentication, 
+    requireAuthentication,
+    validate(updateExplorer.validationScheme), 
     checkExplorerId,
     updateExplorer,
   );

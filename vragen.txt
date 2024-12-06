@@ -13,3 +13,6 @@ router.put(
       expect(response.body.details.params).toHaveProperty('id');
     });
 volgorde? 
+
+
+.email bij validation scheme nog doen 
