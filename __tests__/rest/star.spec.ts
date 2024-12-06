@@ -129,7 +129,7 @@ describe('Stars', () => {
     testAuthHeader(() => request.get(`${url}/1`));
   });
 
-  describe.only('POST /api/stars', () => {
+  describe('POST /api/stars', () => {
     const starsToDelete: number[] = [];
 
     afterAll(async () => {
@@ -198,32 +198,30 @@ describe('Stars', () => {
     testAuthHeader(() => request.post(url));
   }); 
 
-  /* describe('PUT /api/stars/:starId', () => {
+  describe('PUT /api/stars/:id', () => {
     beforeAll(async () => {
-      await prisma.system.createMany({ data: data.systems });
       await prisma.star.createMany({ data: data.stars });
     });
   
     afterAll(async () => {
-      await prisma.star.deleteMany({ where: { starId: { in: dataToDelete.stars } } });
-      await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
+      await prisma.star.deleteMany({ where: { id: { in: dataToDelete.stars } } });
     });
   
     it('should 200 and return the updated star', async () => {
       const response = await request.put(`${url}/1`)
         .send({
-          name: 'Updated Star Name',
+          name: 'Updated Sun',
           class: 'G-Type',
           systemId: 2,
-        });
+        }).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(200);
       expect(response.body).toEqual({
-        starId: 1,
-        name: 'Updated Star Name',
+        id: 1,
+        name: 'Updated Sun',
         class: 'G-Type',
         system: {
-          systemId: 2,
+          id: 2,
           name: 'Andromeda',
         },
       });
@@ -232,10 +230,10 @@ describe('Stars', () => {
     it('should 400 for duplicate star name', async () => {
       const response = await request.put(`${url}/2`)
         .send({
-          name: 'Updated Star Name',
+          name: 'Updated Sun',
           class: 'M-Type',
           systemId: 2,
-        });
+        }).set('Authorization', authHeader);
   
       expect(response.statusCode).toBe(400);
       expect(response.body).toMatchObject({
@@ -247,7 +245,8 @@ describe('Stars', () => {
   
     it('should 400 when missing name', async () => {
       const response = await request.put(`${url}/1`)
-        .send({ class: 'G-Type', systemId: 1 });
+        .send({ class: 'G-Type', systemId: 1 })
+        .set('Authorization', authHeader);
   
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
@@ -256,8 +255,9 @@ describe('Stars', () => {
   
     it('should 400 when missing class', async () => {
       const response = await request.put(`${url}/1`)
-        .send({ name: 'Missing Class', systemId: 1 });
-  
+        .send({ name: 'Missing Class', systemId: 1 })
+        .set('Authorization', authHeader);
+
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.body).toHaveProperty('class');
@@ -269,12 +269,12 @@ describe('Stars', () => {
           name: 'Non-existent Star',
           class: 'A-Type',
           systemId: 1,
-        });
-        
+        }).set('Authorization', authHeader);
+
       expect(response.statusCode).toBe(404);
       expect(response.body).toMatchObject({
         code: 'NOT_FOUND',
-        message: 'No star with this starId exists',
+        message: 'No star with this id exists',
       });
     });
   
@@ -284,17 +284,18 @@ describe('Stars', () => {
           name: 'Invalid System Star',
           class: 'A-Type',
           systemId: 10,
-        });
-  
+        }).set('Authorization', authHeader);
+
       expect(response.statusCode).toBe(404);
       expect(response.body).toMatchObject({
         code: 'NOT_FOUND',
-        message: 'No system with this systemId exists',
+        message: 'No system with this id exists',
       });
     }); 
+    testAuthHeader(() => request.put(`${url}/1`));
   });
   
-  describe('DELETE /api/stars/:starId', () => {
+  /* describe('DELETE /api/stars/:starId', () => {
     beforeAll(async () => {
       await prisma.system.createMany({ data: data.systems });
       await prisma.star.create({ data: data.stars[0]! });

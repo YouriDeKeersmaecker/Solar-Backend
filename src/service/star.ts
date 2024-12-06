@@ -44,6 +44,7 @@ export const create = async ({
 
   try {
     await systemService.checkSystemExists(systemId);
+    
     return await prisma.star.create({
       data: {
         name,
@@ -59,7 +60,7 @@ export const create = async ({
 
 export const updateById = async (id: number,{name, class: starClass, systemId}: StarUpdateInput): Promise<Star> => {
   try {
-    await systemService.checkSystemExists(id);
+    await systemService.checkSystemExists(systemId);
     return await prisma.star.update({
       where: {
         id,

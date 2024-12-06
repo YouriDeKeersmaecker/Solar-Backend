@@ -16,3 +16,24 @@ volgorde?
 
 
 .email bij validation scheme nog doen 
+
+
+ if (code === 'P2025') {
+    switch (true) {
+      case message.includes('fk_explorer_system'):
+        throw ServiceError.notFound('This system does not exist');
+      case message.includes('fk_planet_system'):
+        throw ServiceError.notFound('This system does not exist');
+      case message.includes('fk_star_system'):
+        throw ServiceError.notFound('This system does not exist');
+      case message.includes('explorer'):
+        throw ServiceError.notFound('No explorer with this id exists');        
+      case message.includes('star'):
+        throw ServiceError.notFound('No star with this id exists');
+      case message.includes('system'):
+        throw ServiceError.notFound('No system with this id exists');   
+      case message.includes('planet'):
+        throw ServiceError.notFound('No planet with this id exists');
+      default:
+        throw ServiceError.notFound('This item doesnt exist');
+volgerde?
