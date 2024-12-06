@@ -1,87 +1,72 @@
-/* import supertest from 'supertest';
-import createServer from '../../src/createServer';
-import type { Server } from '../../src/createServer';
+import type supertest from 'supertest';
+import withServer from '../helpers/withServer';
+import { login } from '../helpers/login';
 import { prisma } from '../../src/data';
+import testAuthHeader from '../helpers/testAuthHeader';
 
 const data = {
-  systems: [
-    {
-      systemId: 1,
-      name: 'Milky Way',
-    },
-    {
-      systemId: 2,
-      name: 'Andromeda',
-    },
-  ],
   stars: [
     {
-      starId: 1,
+      id: 1,
       name: 'Sun',
       class: 'G-Type',
-      systemId: 1,
+      system_id: 1,
     },
     {
-      starId: 2,
+      id: 2,
       name: 'Sirius',
       class: 'A-Type',
-      systemId: 2,
+      system_id: 2,
     },
   ],
 };
 
 const dataToDelete = {
-  systems: [1, 2],
   stars: [1, 2],
 };
 
 describe('Stars', () => {
-  let server: Server;
   let request: supertest.Agent;
+  let authHeader: string;
+
+  withServer((r) => (request = r));
 
   beforeAll(async () => {
-    server = await createServer();
-    request = supertest(server.getApp().callback());
-  });
-
-  afterAll(async () => {
-    await server.stop();
+    authHeader = await login(request);
   });
 
   const url = '/api/stars';
 
   describe('GET /api/stars', () => {
     beforeAll(async () => {
-      await prisma.system.createMany({ data: data.systems });
       await prisma.star.createMany({ data: data.stars });
     });
 
     afterAll(async () => {
-      await prisma.star.deleteMany({ where: { starId: { in: dataToDelete.stars } } });
-      await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
+      await prisma.star.deleteMany({ where: { id: { in: dataToDelete.stars } } });
     });
 
     it('should 200 and return all stars', async () => {
-      const response = await request.get(url);
+      const response = await request.get(url).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(200);
       expect(response.body.items.length).toBe(2);
       expect(response.body.items).toEqual(expect.arrayContaining([
         {
-          starId: 1,
+          id: 1,
           name: 'Sun',
           class: 'G-Type',
           system: {
-            systemId: 1,
+            id: 1,
             name: 'Milky Way',
           },
         },
         {
-          starId: 2,
+          id: 2,
           name: 'Sirius',
           class: 'A-Type',
           system: {
-            systemId: 2,
+            id: 2,
             name: 'Andromeda',
           },
         },
@@ -89,78 +74,77 @@ describe('Stars', () => {
     });
 
     it('should 400 when given an invalid argument', async () => {
-      const response = await request.get(`${url}?invalid=true`);
+      const response = await request.get(`${url}?invalid=true`).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.query).toHaveProperty('invalid');
     });
+
+    testAuthHeader(() => request.get(url));
   });
 
-  describe('GET /api/stars/:starId', () => {
+  describe('GET /api/stars/:id', () => {
     beforeAll(async () => {
-      await prisma.system.createMany({ data: data.systems });
       await prisma.star.createMany({ data: data.stars });
     });
 
     afterAll(async () => {
-      await prisma.star.deleteMany({ where: { starId: { in: dataToDelete.stars } } });
-      await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
+      await prisma.star.deleteMany({ where: { id: { in: dataToDelete.stars } } });
     });
 
     it('should 200 and return the requested star', async () => {
-      const response = await request.get(`${url}/1`);
+      const response = await request.get(`${url}/1`).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(200);
       expect(response.body).toEqual({
-        starId: 1,
+        id: 1,
         name: 'Sun',
         class: 'G-Type',
         system: {
-          systemId: 1,
+          id: 1,
           name: 'Milky Way',
         },
       });
     });
 
     it('should 404 when requesting a non-existent star', async () => {
-      const response = await request.get(`${url}/30`);
+      const response = await request.get(`${url}/30`).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(404);
       expect(response.body).toMatchObject({
         code: 'NOT_FOUND',
-        message: 'No star with this starId exists',
+        message: 'No star with this id exists',
       });
       expect(response.body.stack).toBeTruthy();
     });
 
     it('should 400 when starId is invalid', async () => {
-      const response = await request.get(`${url}/invalid`);
+      const response = await request.get(`${url}/invalid`).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.params).toHaveProperty('starId');
-    });
+      expect(response.body.details.params).toHaveProperty('id');
+    }); 
+    testAuthHeader(() => request.get(`${url}/1`));
   });
 
-  describe('POST /api/stars', () => {
+  /* describe('POST /api/stars', () => {
     const starsToDelete: number[] = [];
 
     beforeAll(async () => {
-      await prisma.system.createMany({ data: data.systems });
     });
 
     afterAll(async () => {
-      await prisma.star.deleteMany({ where: { starId: { in: starsToDelete } } });
-      await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
+      await prisma.star.deleteMany({ where: { id: { in: starsToDelete } } });
     });
 
     it('should 201 and return the created star', async () => {
       const response = await request.post(url).send({
         name: 'Proxima Centauri',
         class: 'M-Type',
-        systemId: 1,
-      });
+        id: 1,
+      }).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(201);
       expect(response.body.starId).toBeTruthy();
@@ -346,6 +330,5 @@ describe('Stars', () => {
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.params).toHaveProperty('starId');
     });
-  }); 
+  });  */
 });
- */

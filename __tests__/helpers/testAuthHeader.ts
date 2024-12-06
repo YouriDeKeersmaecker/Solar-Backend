@@ -5,7 +5,6 @@ export default function testAuthHeader(
 ): void {
   it('should 401 when no authorization token provided', async () => {
     const response = await requestFactory();
-    console.log(response.body);
 
     expect(response.statusCode).toBe(401);
     expect(response.body.code).toBe('UNAUTHORIZED');
@@ -17,7 +16,6 @@ export default function testAuthHeader(
       'Authorization',
       'INVALID TOKEN',
     );
-    console.log(response.body);
 
     expect(response.statusCode).toBe(401);
     expect(response.body.code).toBe('UNAUTHORIZED');

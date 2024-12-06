@@ -125,7 +125,7 @@ describe('Explorers', () => {
     }); 
   }); 
 
-  describe.only('PUT /api/explorers/:id', () => {
+  describe('PUT /api/explorers/:id', () => {
   
     it('should 200 and return the updated explorer', async () => {
       const response = await request.put(`${url}/2`)
@@ -165,40 +165,36 @@ describe('Explorers', () => {
     testAuthHeader(() => request.put(`${url}/2`));
   }); 
   
-  /*  describe('DELETE /api/explorers/:explorerId', () => {
-    beforeAll(async () => {
-      await prisma.system.createMany({ data: data.systems });
-      await prisma.explorer.create({ data: data.explorers[0]! });
-    });
-  
-    afterAll(async () => {
-      await prisma.explorer.deleteMany({ where: { explorerId: { in: dataToDelete.explorers } } });
-      await prisma.system.deleteMany({ where: { systemId: { in: dataToDelete.systems } } });
-    });
+  describe('DELETE /api/explorers/:id', () => {
   
     it('should 204 and return nothing', async () => {
-      const response = await request.delete(`${url}/1`);
+      const response = await request.delete(`${url}/2`).set('Authorization', authHeader);
   
       expect(response.statusCode).toBe(204);
       expect(response.body).toEqual({});
     });
   
-    it('should 404 when deleting a non-existent explorer', async () => {
-      const response = await request.delete(`${url}/99`);
-  
+    it('should 404 with not existing user', async () => {
+      const response = await request.delete(`${url}/123`).set('Authorization', adminAuthHeader);
+
       expect(response.statusCode).toBe(404);
       expect(response.body).toMatchObject({
         code: 'NOT_FOUND',
-        message: 'No explorer with this explorerId exists',
+        message: 'No explorer with this id exists',
+      });
+      expect(response.body.stack).toBeTruthy();
+    });
+
+    it('should 403 when not an admin and not own explorer id', async () => {
+      const response = await request.delete(`${url}/1`).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(403);
+      expect(response.body).toMatchObject({
+        code: 'FORBIDDEN',
+        message: 'You are not allowed to view this explorer\'s information',
       });
     });
-  
-    it('should 400 for invalid explorerId', async () => {
-      const response = await request.delete(`${url}/invalid`);
-  
-      expect(response.statusCode).toBe(400);
-      expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.params).toHaveProperty('explorerId');
-    });
-  });   */
+
+    testAuthHeader(() => request.delete(`${url}/2`));
+  });  
 });
