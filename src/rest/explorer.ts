@@ -32,12 +32,35 @@ const checkExplorerId = (ctx: KoaContext<unknown, GetExplorerRequest>, next: Nex
   return next();
 };
 
+/**
+ * @api {get} /explorers Get all explorers
+ * @apiName GetAllExplorers
+ * @apiGroup Explorer
+ * @apiPermission admin
+ * 
+ * @apiSuccess {Object[]} items List of explorers.
+ */
+
 const getAllExplorers = async (ctx: KoaContext<GetAllExplorersResponse>) => {
   const explorers = await explorerService.getAll();
   ctx.body = { items: explorers };
 };
 getAllExplorers.validationScheme = null;
 
+/**
+ * @api {post} /explorers Register a new explorer
+ * @apiName RegisterExplorer
+ * @apiGroup Explorer
+ * 
+ * @apiParam {String} name Explorer's name.
+ * @apiParam {Number} height Explorer's height.
+ * @apiParam {Number} weight Explorer's weight.
+ * @apiParam {String} email Explorer's email.
+ * @apiParam {String} password Explorer's password.
+ * @apiParam {Number} systemId Explorer's system ID.
+ * 
+ * @apiSuccess {String} token Authentication token.
+ */
 const registerExplorer = async (ctx: KoaContext<LoginResponse, void, RegisterExplorerRequest>) => {
   const token = await explorerService.register(ctx.request.body); 
   ctx.status = 200;
@@ -54,6 +77,16 @@ registerExplorer.validationScheme = {
   },
 };
 
+/**
+ * @api {get} /explorers/:id Get explorer by ID
+ * @apiName GetExplorerById
+ * @apiGroup Explorer
+ * @apiPermission authenticated
+ * 
+ * @apiParam {Number|String} id Explorer's ID or 'me'.
+ * 
+ * @apiSuccess {Object} user Explorer's data.
+ */
 const getExplorerById = async (ctx: KoaContext<GetExplorerByIdResponse, GetExplorerRequest>) => {
   const user = await explorerService.getById(
     ctx.params.id === 'me' ? ctx.state.session.explorerId : ctx.params.id,
@@ -70,6 +103,21 @@ getExplorerById.validationScheme = {
   },
 };
 
+/**
+ * @api {put} /explorers/:id Update explorer by ID
+ * @apiName UpdateExplorer
+ * @apiGroup Explorer
+ * @apiPermission authenticated
+ * 
+ * @apiParam {Number} id Explorer's ID.
+ * @apiParam {String} [name] Explorer's name.
+ * @apiParam {Number} [height] Explorer's height.
+ * @apiParam {Number} [weight] Explorer's weight.
+ * @apiParam {String} [email] Explorer's email.
+ * @apiParam {Number} [systemId] Explorer's system ID.
+ * 
+ * @apiSuccess {Object} user Updated explorer's data.
+ */
 const updateExplorer = async (ctx: KoaContext<UpdateExplorerResponse, IdParams, UpdateExplorerRequest>) => {
   ctx.body = await explorerService.updateById(Number(ctx.params.id), ctx.request.body);
   ctx.status = 200;
@@ -85,6 +133,17 @@ updateExplorer.validationScheme = {
   },
 };
 
+/**
+ * @api {delete} /explorers/:id Delete explorer by ID
+ * @apiName DeleteExplorer
+ * @apiGroup Explorer
+ * @apiPermission authenticated
+ * 
+ * @apiParam {Number} id Explorer's ID.
+ * 
+ * @apiSuccessExample {json} Success-Response:
+ *     HTTP/1.1 204 No Content
+ */
 const deleteExplorer = async (ctx: KoaContext<void, IdParams>) => {
   await explorerService.deleteById(Number(ctx.params.id));
   ctx.status = 204;

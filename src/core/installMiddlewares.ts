@@ -5,9 +5,8 @@ import koaHelmet from 'koa-helmet';
 import type { KoaApplication } from '../types/koa';
 import { getLogger } from './logging';
 import ServiceError from './serviceError';
-import { koaSwagger } from 'koa2-swagger-ui';
-import swaggerJsdoc from 'swagger-jsdoc';
-import swaggerOptions from '../../swagger.config';
+import koaStatic from 'koa-static';
+import path from 'path';
 
 const NODE_ENV = config.get<string>('env');
 const CORS_ORIGINS = config.get<string[]>('cors.origins');
@@ -101,18 +100,9 @@ export default function installMiddlewares(app: KoaApplication) {
     }
   });
 
-  if (isDevelopment) {
-    const spec = swaggerJsdoc(swaggerOptions) as Record<string, unknown>;
-
-    app.use(
-      koaSwagger({
-        routePrefix: '/swagger',
-        specPrefix: '/swagger.json',
-        exposeSpec: true,
-        swaggerOptions: { spec },
-      }),
-    );
-  }
+  // Serve pre-generated API documentation
+  const apiDocsPath = path.resolve(__dirname, '../../doc'); // Path to static API docs
+  app.use(koaStatic(apiDocsPath));
   
   app.use(async (ctx, next) => {
     await next();
