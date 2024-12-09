@@ -25,6 +25,6 @@
     "UpdateExplorer",
     "DeleteExplorer"
   ],
-  "input": "src/rest/explorer.ts",
-  "output": "apidoc/"
+  "input": ["src/rest/explorer.ts", "src/rest/planet.ts"],
+  "output": "doc/"
 }

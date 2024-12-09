@@ -16,9 +16,12 @@ const loggerFormat = () => {
   };
 
   const formatError = ({
-    error: { stack }, ...rest
-  }: winston.Logform.TransformableInfo) => `${formatMessage(rest)}\n\n${stack}\n`;
-
+    error, ...rest
+  }: winston.Logform.TransformableInfo) => {
+    const errorStack = (error as Error).stack;
+    return `${formatMessage(rest)}\n\n${errorStack}\n`;
+  };
+  
   const format = (info: winston.Logform.TransformableInfo) => {
     if (info?.['error'] instanceof Error) {
       return formatError(info);

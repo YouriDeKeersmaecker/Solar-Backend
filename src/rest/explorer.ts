@@ -52,12 +52,12 @@ getAllExplorers.validationScheme = null;
  * @apiName RegisterExplorer
  * @apiGroup Explorer
  * 
- * @apiParam {String} name Explorer's name.
- * @apiParam {Number} height Explorer's height.
- * @apiParam {Number} weight Explorer's weight.
- * @apiParam {String} email Explorer's email.
- * @apiParam {String} password Explorer's password.
- * @apiParam {Number} systemId Explorer's system ID.
+ * @apiBody {String} name Explorer's name.
+ * @apiBody {Number} height Explorer's height.
+ * @apiBody {Number} weight Explorer's weight.
+ * @apiBody {String} email Explorer's email.
+ * @apiBody {String} password Explorer's password.
+ * @apiBody {Number} systemId Explorer's system ID.
  * 
  * @apiSuccess {String} token Authentication token.
  */

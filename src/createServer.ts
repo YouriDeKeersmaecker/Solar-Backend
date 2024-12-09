@@ -1,5 +1,4 @@
 import Koa from 'koa';
-
 import { getLogger } from './core/logging';
 import { initializeData, shutdownData } from './data';
 import installMiddlewares from './core/installMiddlewares';
