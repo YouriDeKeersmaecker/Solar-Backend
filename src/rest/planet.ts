@@ -108,6 +108,7 @@ getPlanetById.validationScheme = {
  * @apiSuccess {Boolean} hazardous Indicates if the planet is hazardous.
  * @apiSuccess {Object[]} resources List of associated resources.
  */
+
 const updatePlanet = async (ctx: KoaContext<UpdatePlanetResponse, IdParams, UpdatePlanetRequest>) => {
   ctx.body = await planetService.updateById(Number(ctx.params.id), ctx.request.body);
 };

@@ -29,7 +29,7 @@
 ## Projectbeschrijving
 
 > Omschrijf hier duidelijk waarover jouw project gaat. Voeg een domeinmodel (of EERD) toe om jouw entiteiten te verduidelijken.
-
+De bedoeling van mijn project is een explorer die kan informatie raadplegen en updaten van systemen en hun entiteiten (stars, resources, planets). 
 
 ## API calls
 

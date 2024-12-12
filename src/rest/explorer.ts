@@ -18,6 +18,15 @@ import { requireAuthentication, makeRequireRole, authDelay } from '../core/auth'
 import Role from '../core/roles'; 
 import type { Next } from 'koa';
 
+/**
+ * @apiDefine AuthHeader
+ * @apiHeader {String} Authorization Bearer token for API access.
+ * @apiHeaderExample {json} Header Example:
+ *    {
+ *      "token": "your-access-token"
+ *    }
+ */
+
 const checkExplorerId = (ctx: KoaContext<unknown, GetExplorerRequest>, next: Next) => {
   const { explorerId, roles } = ctx.state.session;
   const { id } = ctx.params;
@@ -37,10 +46,10 @@ const checkExplorerId = (ctx: KoaContext<unknown, GetExplorerRequest>, next: Nex
  * @apiName GetAllExplorers
  * @apiGroup Explorer
  * @apiPermission admin
+ * @apiUse AuthHeader
  * 
  * @apiSuccess {Object[]} items List of explorers.
  */
-
 const getAllExplorers = async (ctx: KoaContext<GetAllExplorersResponse>) => {
   const explorers = await explorerService.getAll();
   ctx.body = { items: explorers };
@@ -81,8 +90,9 @@ registerExplorer.validationScheme = {
  * @api {get} /explorers/:id Get explorer by ID
  * @apiName GetExplorerById
  * @apiGroup Explorer
- * @apiPermission authenticated
+ * @apiPermission AuthenticatedPermission
  * 
+ * @apiUse AuthHeader
  * @apiParam {Number|String} id Explorer's ID or 'me'.
  * 
  * @apiSuccess {Object} user Explorer's data.
