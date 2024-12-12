@@ -40,3 +40,17 @@ volgerde?
 
 
 deleten van systems autenticatie? toevoegen zou niet mogen
+
+
+apidoc alle paginas?
+testen welk percent? 85, service, restlaag? een aantal niet-triviale én werkende integratietesten (min. 1 entiteit in REST-laag >= 90% coverage, naast de user testen)
+
+apidoc statisch? en apidoc.json .t?
+
+databank updaten, migrate reset of push?
+
+dossier.md invullen?
+
+
+opname max 15 min
+

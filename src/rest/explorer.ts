@@ -170,15 +170,15 @@ export default (parent: KoaRouter) => {
 
   router.get(
     '/',
-    validate(getAllExplorers.validationScheme),
     requireAuthentication, 
     requireAdmin, 
+    validate(getAllExplorers.validationScheme),
     getAllExplorers,
   );
   router.get(
     '/:id',
-    validate(getExplorerById.validationScheme),
     requireAuthentication, 
+    validate(getExplorerById.validationScheme),
     checkExplorerId, 
     getExplorerById,
   );

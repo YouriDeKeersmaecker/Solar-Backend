@@ -9,8 +9,6 @@
 - E-mailadres: youri.dekeersmaecker@student.hogent.be
 - Demo: <DEMO_LINK_HIER>
 - GitHub-repository: <GITHUB_REPO_LINK_HIER>
-- Front-end Web Development
-  - Online versie: <LINK_ONLINE_VERSIE_HIER>
 - Web Services:
   - Online versie: <LINK_ONLINE_VERSIE_HIER>
 
@@ -32,10 +30,6 @@
 
 > Omschrijf hier duidelijk waarover jouw project gaat. Voeg een domeinmodel (of EERD) toe om jouw entiteiten te verduidelijken.
 
-## Screenshots
-
-> Voeg enkele (nuttige!) screenshots toe die tonen wat de app doet.
-> Dit is weinig zinvol indien je enkel Web Services volgt, verwijder dan deze sectie.
 
 ## API calls
 
@@ -43,59 +37,18 @@
 > Dit is weinig zinvol indien je enkel Front-end Web Development volgt, verwijder dan deze sectie.
 > Indien je als extra Swagger koos, dan voeg je hier een link toe naar jouw online documentatie. Swagger geeft nl. exact (en nog veel meer) wat je hieronder moet schrijven.
 
-### Gebruikers
-
-- `GET /api/users`: alle gebruikers ophalen
-- `GET /api/users/:id`: gebruiker met een bepaald id ophalen
+apidoc link
 
 ## Behaalde minimumvereisten
 
 > Duid per vak aan welke minimumvereisten je denkt behaald te hebben
 
-### Front-end Web Development
-
-#### Componenten
-
-- [ ] heeft meerdere componenten - dom & slim (naast login/register)
-- [ ] applicatie is voldoende complex
-- [ ] definieert constanten (variabelen, functies en componenten) buiten de component
-- [ ] minstens één form met meerdere velden met validatie (naast login/register)
-- [ ] login systeem
-
-#### Routing
-
-- [ ] heeft minstens 2 pagina's (naast login/register)
-- [ ] routes worden afgeschermd met authenticatie en autorisatie
-
-#### State management
-
-- [ ] meerdere API calls (naast login/register)
-- [ ] degelijke foutmeldingen indien API-call faalt
-- [ ] gebruikt useState enkel voor lokale state
-- [ ] gebruikt gepast state management voor globale state - indien van toepassing
-
-#### Hooks
-
-- [ ] gebruikt de hooks op de juiste manier
-
-#### Algemeen
-
-- [ ] een aantal niet-triviale én werkende e2e testen
-- [ ] minstens één extra technologie
-- [ ] node_modules, .env, productiecredentials... werden niet gepushed op GitHub
-- [ ] maakt gebruik van de laatste ES-features (async/await, object destructuring, spread operator...)
-- [ ] de applicatie start zonder problemen op gebruikmakend van de instructies in de README
-- [ ] de applicatie draait online
-- [ ] duidelijke en volledige README.md
-- [ ] er werden voldoende (kleine) commits gemaakt
-- [ ] volledig en tijdig ingediend dossier
-
 ### Web Services
 
 #### Datalaag
 
-- [ ] voldoende complex en correct (meer dan één tabel (naast de user tabel), tabellen bevatten meerdere kolommen, 2 een-op-veel of veel-op-veel relaties)
-- [ ] één module beheert de connectie + connectie wordt gesloten bij sluiten server
+- [x] voldoende complex en correct (meer dan één tabel (naast de user tabel), tabellen bevatten meerdere kolommen, 2 een-op-veel of veel-op-veel relaties)
+- [x] één module beheert de connectie + connectie wordt gesloten bij sluiten server
 - [ ] heeft migraties - indien van toepassing
 - [ ] heeft seeds
 
@@ -110,7 +63,7 @@
 - [ ] bevat alle domeinlogica
 - [ ] er wordt gerelateerde data uit meerdere tabellen opgevraagd
 - [ ] bevat geen services voor entiteiten die geen zin hebben zonder hun ouder (bv. tussentabellen)
-- [ ] bevat geen SQL-queries of databank-gerelateerde code
+- [x] bevat geen SQL-queries of databank-gerelateerde code
 
 #### REST-laag
 
@@ -119,12 +72,12 @@
 - [ ] degelijke foutboodschappen
 - [ ] volgt de conventies van een RESTful API
 - [ ] bevat geen domeinlogica
-- [ ] geen API calls voor entiteiten die geen zin hebben zonder hun ouder (bv. tussentabellen)
+- [x] geen API calls voor entiteiten die geen zin hebben zonder hun ouder (bv. tussentabellen)
 - [ ] degelijke autorisatie/authenticatie op alle routes
 
 #### Algemeen
 
-- [ ] er is een minimum aan logging en configuratie voorzien
+- [x] er is een minimum aan logging en configuratie voorzien
 - [ ] een aantal niet-triviale én werkende integratietesten (min. 1 entiteit in REST-laag >= 90% coverage, naast de user testen)
 - [ ] node_modules, .env, productiecredentials... werden niet gepushed op GitHub
 - [ ] minstens één extra technologie die we niet gezien hebben in de les
@@ -137,29 +90,18 @@
 
 ## Projectstructuur
 
-### Front-end Web Development
-
-> Hoe heb je jouw applicatie gestructureerd (mappen, design patterns, hiërarchie van componenten, state...)?
-
 ### Web Services
 
 > Hoe heb je jouw applicatie gestructureerd (mappen, design patterns...)?
 
 ## Extra technologie
 
-### Front-end Web Development
-
-> Wat is de extra technologie? Hoe werkt het? Voeg een link naar het npm package toe!
-
 ### Web Services
 
 > Wat is de extra technologie? Hoe werkt het? Voeg een link naar het npm package toe!
+> APIdoc
 
 ## Gekende bugs
-
-### Front-end Web Development
-
-> Zijn er gekende bugs?
 
 ### Web Services
 
@@ -168,4 +110,6 @@
 ## Reflectie
 
 > Wat vond je van dit project? Wat heb je geleerd? Wat zou je anders doen? Wat vond je goed? Wat vond je minder goed?
+> Het was moeilijk om te volgen, en veel zelf uitzoeken. 
+> Uitendelijk was het super leerrijk, ik denk dat dit zeker een nodige skill is om te hebben (een api structuur een beetje kennen).
 > Wat zou je aanpassen aan de cursus? Wat zou je behouden? Wat zou je toevoegen?
