@@ -54,7 +54,7 @@ apidoc link
 
 #### Repositorylaag
 
-- [ ] definieert één repository per entiteit - indien van toepassing
+- [x] definieert één repository per entiteit - indien van toepassing
 - [ ] mapt OO-rijke data naar relationele tabellen en vice versa - indien van toepassing
 - [ ] er worden kindrelaties opgevraagd (m.b.v. JOINs) - indien van toepassing
 
@@ -62,7 +62,7 @@ apidoc link
 
 - [ ] bevat alle domeinlogica
 - [ ] er wordt gerelateerde data uit meerdere tabellen opgevraagd
-- [ ] bevat geen services voor entiteiten die geen zin hebben zonder hun ouder (bv. tussentabellen)
+- [x] bevat geen services voor entiteiten die geen zin hebben zonder hun ouder (bv. tussentabellen)
 - [x] bevat geen SQL-queries of databank-gerelateerde code
 
 #### REST-laag
