@@ -35,7 +35,7 @@ export interface GetExplorerRequest {
 }
 
 export interface PublicExplorer extends 
-  Pick<Explorer, 'id' | 'name' | 'email'> {}
+  Pick<Explorer, 'id' | 'name' | 'height' | 'weight' | 'email' | 'system'> {}
 
 export interface ExplorerUpdateInput extends 
   Pick<ExplorerCreateInput, 'name' | 'height' | 'weight' | 'email' | 'systemId'> {}

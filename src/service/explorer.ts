@@ -9,11 +9,59 @@ import { generateJWT, verifyJWT } from '../core/jwt';
 import type { SessionInfo } from '../types/auth'; 
 import Role from '../core/roles';
 
-const makeExposedExplorer = ({ id, name, email}: Explorer): PublicExplorer => ({
+export const checkAndParseSession = async (
+  authHeader?: string,
+): Promise<SessionInfo> => {
+  if (!authHeader) {
+    throw ServiceError.unauthorized('You need to be signed in');
+  }
+
+  if (!authHeader.startsWith('Bearer ')) {
+    throw ServiceError.unauthorized('Invalid authentication token');
+  }
+
+  const authToken = authHeader.substring(7);
+
+  try {
+    const { roles, sub } = await verifyJWT(authToken); 
+
+    return {
+      explorerId: Number(sub),
+      roles,
+    };
+  } catch (error: any) {
+    getLogger().error(error.message, { error });
+
+    if (error instanceof jwt.TokenExpiredError) {
+      throw ServiceError.unauthorized('The token has expired');
+    } else if (error instanceof jwt.JsonWebTokenError) {
+      throw ServiceError.unauthorized(
+        `Invalid authentication token: ${error.message}`,
+      );
+    } else {
+      throw ServiceError.unauthorized(error.message);
+    }
+  }
+};
+
+const makeExposedExplorer = ({ id, name, height, weight, email, system}: Explorer): PublicExplorer => ({
   id,
   name,
+  height,
+  weight,
   email,
+  system,
 });
+
+export const checkRole = (role: string, roles: string[]): void => {
+  const hasPermission = roles.includes(role); 
+
+  if (!hasPermission) {
+    throw ServiceError.forbidden(
+      'You are not allowed to view this part of the application',
+    );
+  }
+};
 
 export const register = async ({
   height,
@@ -91,51 +139,6 @@ export const login = async (
   }
 
   return await generateJWT(explorer); 
-};
-
-export const checkAndParseSession = async (
-  authHeader?: string,
-): Promise<SessionInfo> => {
-  if (!authHeader) {
-    throw ServiceError.unauthorized('You need to be signed in');
-  }
-
-  if (!authHeader.startsWith('Bearer ')) {
-    throw ServiceError.unauthorized('Invalid authentication token');
-  }
-
-  const authToken = authHeader.substring(7);
-
-  try {
-    const { roles, sub } = await verifyJWT(authToken); 
-
-    return {
-      explorerId: Number(sub),
-      roles,
-    };
-  } catch (error: any) {
-    getLogger().error(error.message, { error });
-
-    if (error instanceof jwt.TokenExpiredError) {
-      throw ServiceError.unauthorized('The token has expired');
-    } else if (error instanceof jwt.JsonWebTokenError) {
-      throw ServiceError.unauthorized(
-        `Invalid authentication token: ${error.message}`,
-      );
-    } else {
-      throw ServiceError.unauthorized(error.message);
-    }
-  }
-};
-
-export const checkRole = (role: string, roles: string[]): void => {
-  const hasPermission = roles.includes(role); 
-
-  if (!hasPermission) {
-    throw ServiceError.forbidden(
-      'You are not allowed to view this part of the application',
-    );
-  }
 };
 
 export const getAll = async (): Promise<PublicExplorer[]> => {

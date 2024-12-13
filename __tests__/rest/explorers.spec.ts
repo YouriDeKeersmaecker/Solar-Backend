@@ -18,7 +18,7 @@ describe('Explorers', () => {
 
   const url = '/api/explorers';
 
-  describe('GET should 200 and return all users for an admin', () => {
+  describe('GET should 200 and return all explorers for an admin', () => {
     
     it('should 200 and return all explorers', async () => {
       const response = await request.get(url).set('Authorization', adminAuthHeader);
