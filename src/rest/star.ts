@@ -198,6 +198,47 @@ createStar.validationScheme = {
   },
 };
 
+/**
+ * @api {put} /stars/:id Update star by ID
+ * @apiName UpdateStar
+ * @apiGroup Stars
+ * @apiUse AuthHeader
+ * 
+ * @apiParam {Number} id Unique ID of the star.
+ * 
+ * @apiBody {String} name Name of the star.
+ * @apiBody {String} class Classification of the star.
+ * @apiBody {Number} systemId ID of the associated system.
+ * 
+ * @apiSuccess {Object} star Updated star object.
+ * @apiSuccess {Number} star.id Unique ID of the star.
+ * @apiSuccess {String} star.name Name of the star.
+ * @apiSuccess {String} star.class Classification of the star.
+ * @apiSuccess {Object} star.system System associated with the star.
+ * @apiSuccess {Number} star.system.id ID of the associated system.
+ * @apiSuccess {String} star.system.name Name of the associated system.
+ * 
+ * @apiSuccessExample {json} Success Response:
+ *    HTTP/1.1 200 OK
+ *    {
+ *      "id": 1,
+ *      "name": "Alpha Centauri Updated",
+ *      "class": "G-type",
+ *      "system": {
+ *        "id": 1,
+ *        "name": "Milky Way"
+ *      }
+ *    }
+ * 
+ * @apiError NotFound The star was not found.
+ * @apiErrorExample {json} Error Response:
+ *    HTTP/1.1 404 Not Found
+ *    {
+ *      "message": "Star not found."
+ *    }
+ * 
+ * @apiUse UnauthorizedError
+ */
 const updateStar = async (ctx: KoaContext<UpdateStarResponse, IdParams, UpdateStarRequest>) => {
   const star = await starService.updateById(Number(ctx.params.id), ctx.request.body);
   ctx.body = star;
@@ -211,6 +252,28 @@ updateStar.validationScheme = {
   },
 };
 
+/**
+ * @api {delete} /stars/:id Delete star by ID
+ * @apiName DeleteStar
+ * @apiGroup Stars
+ * @apiUse AuthHeader
+ * 
+ * @apiParam {Number} id Unique ID of the star.
+ * 
+ * @apiSuccess {String} message Confirmation of deletion.
+ * @apiSuccessExample {json} Success Response:
+ *    HTTP/1.1 204 No Content
+ *    {}
+ * 
+ * @apiError NotFound The star was not found.
+ * @apiErrorExample {json} Error Response:
+ *    HTTP/1.1 404 Not Found
+ *    {
+ *      "message": "Star not found."
+ *    }
+ * 
+ * @apiUse UnauthorizedError
+ */
 const deleteStar = async (ctx: KoaContext<void, IdParams>) => {
   await starService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
