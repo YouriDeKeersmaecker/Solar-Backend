@@ -13,6 +13,8 @@ const RESOURCE_SELECT = {
     select: {
       id: true,
       name: true,
+      livable: true,
+      oxygenLevels: true,
     },
   },
 };
