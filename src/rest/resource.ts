@@ -183,6 +183,57 @@ getResourceById.validationScheme = {
   },
 };
 
+/**
+ * @api {put} /resources/:id Update Resource
+ * @apiName UpdateResource
+ * @apiGroup Resource
+ * @apiPermission Authenticated
+ * @apiUse AuthHeader
+ *
+ * @apiParam {Number} id The unique ID of the resource to update.
+ * 
+ * @apiBody {String} name Resource name.
+ * @apiBody {Boolean} hazardous Indicates if the resource is hazardous.
+ * @apiBody {String} type The type of the resource (e.g., gas, liquid).
+ * @apiBody {Number[]} planetIds Array of related planet IDs.
+ * 
+ * @apiExample {json} Request Example:
+ *   HTTP/1.1 200 OK
+ *   {
+ *     "name": "Iron",
+ *     "hazardous": true,
+ *     "type": "solid",
+ *     "planetIds": [1, 3]
+ *   }
+ * @apiSuccess {Object} resource Updated resource details.
+ * @apiSuccess {Number} resource.id Updated resource ID.
+ * @apiSuccess {String} resource.name Updated resource name.
+ * @apiSuccess {Boolean} resource.hazardous Updated hazardous status.
+ * @apiSuccess {String} resource.type Updated resource type.
+ * @apiSuccess {Object[]} resource.planets List of related planets.
+ * @apiSuccess {Number} resource.planets.id Planet ID.
+ * @apiSuccess {String} resource.planets.name Planet name.
+ * @apiSuccess {Boolean} resource.planets.livable Indicates if the planet is habitable.
+ * @apiSuccess {Number} resource.planets.oxygenLevels Oxygen levels on the planet.
+ *
+ * @apiSuccessExample {json} Success Response Example:
+ *   HTTP/1.1 200 OK
+ *   {
+ *     "id": 2,
+ *     "name": "Sulfur",
+ *     "hazardous": true,
+ *     "type": "gas",
+ *     "planets": [
+ *       {
+ *            "id": 1,
+ *            "name": "Earth"
+ *            "livable": true
+ *            "oxygenLevels": 21
+ *       }
+ *     ]
+ *   }
+ * @apiUse UnauthorizedError
+ */
 const updateResource = async (ctx: KoaContext<UpdateResourceResponse, IdParams, UpdateResourceRequest>) => {
   ctx.body = await resourceService.updateById(Number(ctx.params.id), ctx.request.body);
 };
@@ -198,6 +249,19 @@ updateResource.validationScheme = {
   },
 };
 
+/**
+ * @api {delete} /resources/:id Delete Resource
+ * @apiName DeleteResource
+ * @apiGroup Resource
+ * @apiPermission Authenticated
+ * @apiUse AuthHeader
+ *
+ * @apiParam {Number} id The unique ID of the resource to delete.
+ *
+ * @apiSuccessExample {json} Success-Response:
+ *   HTTP/1.1 204 No Content
+ * @apiUse UnauthorizedError
+ */
 const deleteResource = async (ctx: KoaContext<void, IdParams>) => {
   await resourceService.deleteById(Number(ctx.params.id));
   ctx.status = 204;

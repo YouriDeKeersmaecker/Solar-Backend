@@ -42,11 +42,11 @@ import { requireAuthentication } from '../core/auth';
  * @apiUse AuthHeader
  *
  * @apiSuccess {Object[]} items List of planets.
- * @apiSuccess {Number} id ID of the Planet.
- * @apiSuccess {String} name Name of the Planet.
- * @apiSuccess {Boolean} livable Indicates if the planet is livable.
- * @apiSuccess {Number} oxygenLevels The oxygen levels of the planet.
- * @apiSuccess {Number} systemId The ID of the system the planet belongs to.
+ * @apiSuccess {Number} items.id ID of the Planet.
+ * @apiSuccess {String} items.name Name of the Planet.
+ * @apiSuccess {Boolean} items.livable Indicates if the planet is livable.
+ * @apiSuccess {Number} items.oxygenLevels The oxygen levels of the planet.
+ * @apiSuccess {Number} items.systemId The ID of the system the planet belongs to.
  *
  * @apiSuccessExample {json} Success-Response:
  *   HTTP/1.1 200 OK
@@ -99,17 +99,17 @@ getAllPlanets.validationScheme = null;
  *     "systemId": 1,
  *     "resourceIds": [1, 2]
  *   }
- *
- * @apiSuccess {Number} id The newly created planet's ID.
- * @apiSuccess {String} name Planet name.
- * @apiSuccess {Boolean} livable Indicates if the planet is livable.
- * @apiSuccess {Number} oxygenLevels The oxygen levels of the planet.
- * @apiSuccess {Number} systemId The ID of the system the planet belongs to.
- * @apiSuccess {Object[]} resources List of associated resources.
- * @apiSuccess {Number} resources.id Resource ID.
- * @apiSuccess {String} resources.name Resource name.
- * @apiSuccess {Boolean} resources.hazardous Indicates if the resource is hazardous.
- * @apiSuccess {String} resources.type Type of resource (e.g., "gas", "liquid").
+ * @apiSuccess {Object} planet The newly created planet.
+ * @apiSuccess {Number} planet.id The newly created planet's ID.
+ * @apiSuccess {String} planet.name Planet name.
+ * @apiSuccess {Boolean} planet.livable Indicates if the planet is livable.
+ * @apiSuccess {Number} planet.oxygenLevels The oxygen levels of the planet.
+ * @apiSuccess {Number} planet.systemId The ID of the system the planet belongs to.
+ * @apiSuccess {Object[]} planet.resources List of associated resources.
+ * @apiSuccess {Number} planet.resources.id Resource ID.
+ * @apiSuccess {String} planet.resources.name Resource name.
+ * @apiSuccess {Boolean} planet.resources.hazardous Indicates if the resource is hazardous.
+ * @apiSuccess {String} planet.resources.type Type of resource (e.g., "gas", "liquid").
  *
  * @apiSuccessExample {json} Success Response Example:
  *   HTTP/1.1 201 Created
@@ -214,11 +214,12 @@ getPlanetById.validationScheme = {
  *
  * @apiParam {Number} id The unique ID of the planet to update.
  * 
- * @apiBody {String} name Planet name.
- * @apiBody {Boolean} livable Indicates if the planet is livable.
- * @apiBody {Number} oxygenLevels The oxygen levels of the planet.
- * @apiBody {Number} systemId The ID of the system the planet belongs to.
- * @apiBody {Number[]} resourceIds Array of related resource IDs.
+ * @apiBody {Object} planet Updated planet data.
+ * @apiBody {String} planet.name Planet name.
+ * @apiBody {Boolean} planet.livable Indicates if the planet is livable.
+ * @apiBody {Number} planet.oxygenLevels The oxygen levels of the planet.
+ * @apiBody {Number} planet.systemId The ID of the system the planet belongs to.
+ * @apiBody {Number[]} planet.resourceIds Array of related resource IDs.
  * 
  * 
  * @apiExample {json} Request Example:
@@ -230,17 +231,18 @@ getPlanetById.validationScheme = {
  *     "systemId": 1,
  *     "resourceIds": [1, 3]
  *   }
- *
- * @apiSuccess {Number} id Updated planet ID.
- * @apiSuccess {String} name Updated planet name.
- * @apiSuccess {Boolean} livable Updated planet livable status.
- * @apiSuccess {Number} oxygenLevels Updated oxygen levels of the planet.
- * @apiSuccess {Number} systemId Updated system ID.
- * @apiSuccess {Object[]} resources List of associated resources.
- * @apiSuccess {Number} resources.id Resource ID.
- * @apiSuccess {String} resources.name Resource name.
- * @apiSuccess {Boolean} resources.hazardous Indicates if the resource is hazardous.
- * @apiSuccess {String} resources.type Type of resource (e.g., "gas", "liquid").
+ * 
+ * @apiSuccess {Object} planet Updated planet data.
+ * @apiSuccess {Number} planet.id Updated planet ID.
+ * @apiSuccess {String} planet.name Updated planet name.
+ * @apiSuccess {Boolean} planet.livable Updated planet livable status.
+ * @apiSuccess {Number} planet.oxygenLevels Updated oxygen levels of the planet.
+ * @apiSuccess {Number} planet.systemId Updated system ID.
+ * @apiSuccess {Object[]} planet.resources List of associated resources.
+ * @apiSuccess {Number} planet.resources.id Resource ID.
+ * @apiSuccess {String} planet.resources.name Resource name.
+ * @apiSuccess {Boolean} planet.resources.hazardous Indicates if the resource is hazardous.
+ * @apiSuccess {String} planet.resources.type Type of resource (e.g., "gas", "liquid").
  *
  * @apiSuccessExample {json} Success Response Example:
  *   HTTP/1.1 200 OK
