@@ -44,6 +44,7 @@ export const create = async ({ name,
 }: PlanetCreateInput): Promise<Planet> => {
   try {
     await systemService.checkSystemExists(systemId);
+    console.log(systemId);
     await resourceService.checkResourcesExist(resourceIds);
 
     return await prisma.planet.create({

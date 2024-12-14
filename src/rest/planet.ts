@@ -16,17 +16,59 @@ import validate from '../core/validation';
 import { requireAuthentication } from '../core/auth';
 
 /**
+ * @apiDefine AuthHeader
+ * @apiHeader {String} Authorization Bearer token for API access.
+ * @apiHeaderExample {json} Header Example:
+ *    {
+ *      "Authorization": "your-access-token"
+ *    }
+ */
+
+/**
+ * @apiDefine UnauthorizedError
+ * @apiError {String} message Error message.
+ * @apiErrorExample {json} Unauthorized:
+ * HTTP/1.1 401 Unauthorized
+ * {
+ *   "message": "Authorization token is missing or invalid."
+ * }
+ */
+
+/**
  * @api {get} /planets Get All Planets
  * @apiName GetAllPlanets
  * @apiGroup Planet
  * @apiPermission Authenticated
+ * @apiUse AuthHeader
  *
  * @apiSuccess {Object[]} items List of planets.
- * @apiSuccess {Number} ID of the Planet.
- * @apiSuccess {String} Name of the Planet.
- * @apiSuccess {String} Type of the Planet.
- * @apiSuccess {Boolean} Indicates if the planet is hazardous.
- * @apiSuccess {Object[]} List of resources available on the planet.
+ * @apiSuccess {Number} id ID of the Planet.
+ * @apiSuccess {String} name Name of the Planet.
+ * @apiSuccess {Boolean} livable Indicates if the planet is livable.
+ * @apiSuccess {Number} oxygenLevels The oxygen levels of the planet.
+ * @apiSuccess {Number} systemId The ID of the system the planet belongs to.
+ *
+ * @apiSuccessExample {json} Success-Response:
+ *   HTTP/1.1 200 OK
+ *   {
+ *     "items": [
+ *       {
+ *         "id": 1,
+ *         "name": "Earth",
+ *         "livable": true,
+ *         "oxygenLevels": 21
+ *         "systemId": 1
+ *       },
+ *       {
+ *         "id": 2,
+ *         "name": "Mars",
+ *         "livable": false,
+ *         "oxygenLevels": 0
+ *         "systemId": 1
+ *       }
+ *     ]
+ *   }
+ * @apiUse UnauthorizedError
  */
 const getAllPlanets = async (ctx: KoaContext<GetAllPlanetsResponse>) => {
   ctx.body = {
@@ -40,17 +82,59 @@ getAllPlanets.validationScheme = null;
  * @apiName CreatePlanet
  * @apiGroup Planet
  * @apiPermission Authenticated
+ * @apiUse AuthHeader
+ * 
+ * @apiBody {String} name Planet name. Must be unique.
+ * @apiBody {Boolean} livable Indicates if conditions on the planet are livable.
+ * @apiBody {Number} oxygenLevels The oxygen level on the planet (percentage).
+ * @apiBody {Number} systemId The ID of the system the planet belongs to.
+ * @apiBody {Number[]} resourceIds Array of related resource IDs.
+ *  Each ID must correspond to an existing resource in the database.
  *
- * @apiBody {String} name Planet name.
- * @apiBody {String} type Planet type.
- * @apiBody {Boolean} hazardous Indicates if the planet is hazardous.
- * @apiBody {Number[]} [resources] Array of related resource IDs.
+ * @apiExample {json} Request Body Example:
+ *   {
+ *     "name": "Mars",
+ *     "livable": false,
+ *     "oxygenLevels": 0  ,
+ *     "systemId": 1,
+ *     "resourceIds": [1, 2]
+ *   }
  *
  * @apiSuccess {Number} id The newly created planet's ID.
  * @apiSuccess {String} name Planet name.
- * @apiSuccess {String} type Planet type.
- * @apiSuccess {Boolean} hazardous Indicates if the planet is hazardous.
+ * @apiSuccess {Boolean} livable Indicates if the planet is livable.
+ * @apiSuccess {Number} oxygenLevels The oxygen levels of the planet.
+ * @apiSuccess {Number} systemId The ID of the system the planet belongs to.
  * @apiSuccess {Object[]} resources List of associated resources.
+ * @apiSuccess {Number} resources.id Resource ID.
+ * @apiSuccess {String} resources.name Resource name.
+ * @apiSuccess {Boolean} resources.hazardous Indicates if the resource is hazardous.
+ * @apiSuccess {String} resources.type Type of resource (e.g., "gas", "liquid").
+ *
+ * @apiSuccessExample {json} Success Response Example:
+ *   HTTP/1.1 201 Created
+ *   {
+ *     "id": 4,
+ *     "name": "Mars",
+ *     "livable": false,
+ *     "oxygenLevels": 0,
+ *     "systemId": 1,
+ *     "resources": [
+ *       {
+ *         "id": 2,
+ *         "name": "Iron",
+ *         "hazardous": false,
+ *         "type": "solid"
+ *       },
+ *       {
+ *         "id": 1,
+ *         "name": "Water",
+ *         "hazardous": false,
+ *         "type": "liquid"
+ *       }
+ *     ]
+ *   }
+ * @apiUse UnauthorizedError
  */
 const createPlanet = async (ctx: KoaContext<CreatePlanetResponse, void, CreatePlanetRequest>) => {
   const newPlanet = await planetService.create(ctx.request.body);
@@ -60,9 +144,10 @@ const createPlanet = async (ctx: KoaContext<CreatePlanetResponse, void, CreatePl
 createPlanet.validationScheme = {
   body: {
     name: Joi.string(),
-    type: Joi.string(),
-    hazardous: Joi.boolean(),
-    resources: Joi.array().items(Joi.number()),
+    livable: Joi.boolean(),
+    oxygenLevels: Joi.number().min(0),
+    systemId: Joi.number().integer().positive(),
+    resourceIds: Joi.array().items(Joi.number()),
   },
 };
 
@@ -71,14 +156,45 @@ createPlanet.validationScheme = {
  * @apiName GetPlanetById
  * @apiGroup Planet
  * @apiPermission Authenticated
+ * @apiUse AuthHeader
  *
  * @apiParam {Number} id The unique ID of the planet.
  *
  * @apiSuccess {Number} id Planet ID.
  * @apiSuccess {String} name Planet name.
- * @apiSuccess {String} type Planet type.
- * @apiSuccess {Boolean} hazardous Indicates if the planet is hazardous.
+ * @apiSuccess {Boolean} livable Indicates if the planet is livable.
+ * @apiSuccess {Number} oxygenLevels The oxygen levels of the planet.
+ * @apiSuccess {Number} systemId The ID of the system the planet belongs to.
  * @apiSuccess {Object[]} resources List of associated resources.
+ * @apiSuccess {Number} resources.id Resource ID.
+ * @apiSuccess {String} resources.name Resource name.
+ * @apiSuccess {Boolean} resources.hazardous Indicates if the resource is hazardous.
+ * @apiSuccess {String} resources.type Type of resource (e.g., "gas", "liquid").
+ *
+ * @apiSuccessExample {json} Success-Response:
+ *   HTTP/1.1 200 OK
+ *   {
+ *     "id": 1,
+ *     "name": "Earth",
+ *     "livable": true,
+ *     "oxygenLevels": 21,
+ *     "systemId": 1,
+ *     "resources": [
+ *       {
+ *         "id": 2,
+ *         "name": "Iron",
+ *         "hazardous": false,
+ *         "type": "solid"
+ *       },
+ *       {
+ *         "id": 1,
+ *         "name": "Water",
+ *         "hazardous": false,
+ *         "type": "liquid"
+ *       }
+ *     ]
+ *   }
+ * @apiUse UnauthorizedError
  */
 const getPlanetById = async (ctx: KoaContext<GetPlanetByIdResponse, IdParams>) => {
   ctx.body = await planetService.getById(Number(ctx.params.id));
@@ -94,21 +210,57 @@ getPlanetById.validationScheme = {
  * @apiName UpdatePlanet
  * @apiGroup Planet
  * @apiPermission Authenticated
+ * @apiUse AuthHeader
  *
  * @apiParam {Number} id The unique ID of the planet to update.
- *
- * @apiBody {String} [name] Planet name.
- * @apiBody {String} [type] Planet type.
- * @apiBody {Boolean} [hazardous] Indicates if the planet is hazardous.
- * @apiBody {Number[]} [resources] Array of related resource IDs.
+ * 
+ * @apiBody {String} name Planet name.
+ * @apiBody {Boolean} livable Indicates if the planet is livable.
+ * @apiBody {Number} oxygenLevels The oxygen levels of the planet.
+ * @apiBody {Number} systemId The ID of the system the planet belongs to.
+ * @apiBody {Number[]} resourceIds Array of related resource IDs.
+ * 
+ * 
+ * @apiExample {json} Request Example:
+ *   HTTP/1.1 200 OK
+ *   {
+ *     "name": "Mars 2",
+ *     "livable": false,
+ *     "oxygenLevels": 18,
+ *     "systemId": 1,
+ *     "resourceIds": [1, 3]
+ *   }
  *
  * @apiSuccess {Number} id Updated planet ID.
  * @apiSuccess {String} name Updated planet name.
- * @apiSuccess {String} type Updated planet type.
- * @apiSuccess {Boolean} hazardous Indicates if the planet is hazardous.
+ * @apiSuccess {Boolean} livable Updated planet livable status.
+ * @apiSuccess {Number} oxygenLevels Updated oxygen levels of the planet.
+ * @apiSuccess {Number} systemId Updated system ID.
  * @apiSuccess {Object[]} resources List of associated resources.
+ * @apiSuccess {Number} resources.id Resource ID.
+ * @apiSuccess {String} resources.name Resource name.
+ * @apiSuccess {Boolean} resources.hazardous Indicates if the resource is hazardous.
+ * @apiSuccess {String} resources.type Type of resource (e.g., "gas", "liquid").
+ *
+ * @apiSuccessExample {json} Success Response Example:
+ *   HTTP/1.1 200 OK
+ *   {
+ *     "id": 1,
+ *     "name": "Earth",
+ *     "livable": true,
+ *     "oxygenLevels": 22,
+ *     "systemId": 1,
+ *     "resources": [
+ *       {
+ *         "id": 1,
+ *         "name": "Water"
+ *         "hazardous": false,
+ *         "type": "liquid"
+ *       }
+ *     ]
+ *   }
+ * @apiUse UnauthorizedError
  */
-
 const updatePlanet = async (ctx: KoaContext<UpdatePlanetResponse, IdParams, UpdatePlanetRequest>) => {
   ctx.body = await planetService.updateById(Number(ctx.params.id), ctx.request.body);
 };
@@ -118,9 +270,10 @@ updatePlanet.validationScheme = {
   },
   body: {
     name: Joi.string(),
-    type: Joi.string(),
-    hazardous: Joi.boolean(),
-    resources: Joi.array().items(Joi.number()),
+    livable: Joi.boolean(),
+    oxygenLevels: Joi.number().min(0),
+    systemId: Joi.number().integer().positive(),
+    resourceIds: Joi.array().items(Joi.number()),
   },
 };
 
@@ -129,11 +282,13 @@ updatePlanet.validationScheme = {
  * @apiName DeletePlanet
  * @apiGroup Planet
  * @apiPermission Authenticated
+ * @apiUse AuthHeader
  *
  * @apiParam {Number} id The unique ID of the planet to delete.
  *
  * @apiSuccessExample {json} Success-Response:
  *   HTTP/1.1 204 No Content
+ * @apiUse UnauthorizedError
  */
 const deletePlanet = async (ctx: KoaContext<void, IdParams>) => {
   await planetService.deleteById(Number(ctx.params.id));
