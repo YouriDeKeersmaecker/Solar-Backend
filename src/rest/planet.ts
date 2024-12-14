@@ -214,12 +214,11 @@ getPlanetById.validationScheme = {
  *
  * @apiParam {Number} id The unique ID of the planet to update.
  * 
- * @apiBody {Object} planet Updated planet data.
- * @apiBody {String} planet.name Planet name.
- * @apiBody {Boolean} planet.livable Indicates if the planet is livable.
- * @apiBody {Number} planet.oxygenLevels The oxygen levels of the planet.
- * @apiBody {Number} planet.systemId The ID of the system the planet belongs to.
- * @apiBody {Number[]} planet.resourceIds Array of related resource IDs.
+ * @apiBody {String} name Planet name.
+ * @apiBody {Boolean} livable Indicates if the planet is livable.
+ * @apiBody {Number} oxygenLevels The oxygen levels of the planet.
+ * @apiBody {Number} systemId The ID of the system the planet belongs to.
+ * @apiBody {Number[]} resourceIds Array of related resource IDs.
  * 
  * 
  * @apiExample {json} Request Example:
