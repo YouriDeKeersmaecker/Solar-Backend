@@ -3,6 +3,7 @@ import { prisma } from '../../src/data';
 import withServer from '../helpers/withServer';
 import testAuthHeader from '../helpers/testAuthHeader';
 import { login, loginAdmin } from '../helpers/login';
+//import system from '../../src/rest/system';
 
 describe('Explorers', () => {
   let request: supertest.Agent;
@@ -18,7 +19,7 @@ describe('Explorers', () => {
 
   const url = '/api/explorers';
 
-  describe('GET should 200 and return all explorers for an admin', () => {
+  describe('GET /api/explorers', () => {
     
     it('should 200 and return all explorers', async () => {
       const response = await request.get(url).set('Authorization', adminAuthHeader);
@@ -29,16 +30,28 @@ describe('Explorers', () => {
         {
           id: 1,
           name: 'John Doe',
+          height: 180,
+          weight: 75,
           email: 'youri.dekeersmaecker@student.hogent.be',
+          system: {
+            id: 1,
+            name: 'Milky Way',
+          },
         }, {
           id: 2,
           name: 'Jane Smith',
+          height: 165,
+          weight: 65,
           email: 'youri.dekeersmaecke@student.hogent.be',
+          system: {
+            id: 2,
+            name: 'Andromeda',
+          },
         }]));
     });
     
     it('should 400 when given an argument', async () => {
-      const response = await request.get(`${url}?invalid=true`);
+      const response = await request.get(`${url}?invalid=true`).set('Authorization', adminAuthHeader);
 
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
@@ -65,7 +78,13 @@ describe('Explorers', () => {
       expect(response.body).toEqual({
         id: 2,
         name: 'Jane Smith',
+        height: 165,
+        weight: 65,
         email: 'youri.dekeersmaecke@student.hogent.be',
+        system: { 
+          id: 2,
+          name: 'Andromeda',
+        },
       });
     });
 
@@ -76,7 +95,13 @@ describe('Explorers', () => {
       expect(response.body).toMatchObject({
         id: 2,
         name: 'Jane Smith',
+        height: 165,
+        weight: 65,
         email: 'youri.dekeersmaecke@student.hogent.be',
+        system: {
+          id: 2,
+          name: 'Andromeda',
+        },
       });
     });
 
@@ -92,7 +117,7 @@ describe('Explorers', () => {
     });
 
     it('should 400 with invalid id', async () => {
-      const response = await request.get(`${url}/invalid`);
+      const response = await request.get(`${url}/invalid`).set('Authorization', adminAuthHeader);
 
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
@@ -140,7 +165,13 @@ describe('Explorers', () => {
       expect(response.body).toEqual({
         id: 2,
         name: 'Updated Jane Smith',
+        height: 185,
+        weight: 80,
         email: 'new.user@hogent.be',
+        system: {
+          id: 2,
+          name: 'Andromeda',
+        },
       });
     });
 

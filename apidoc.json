@@ -25,6 +25,6 @@
     "UpdateExplorer",
     "DeleteExplorer"
   ],
-  "input": ["src/rest/explorer.ts", "src/rest/planet.ts", "src/rest/system.ts", "src/rest/star.ts", "src/rest/resource.ts","src/rest/session.ts"],
+  "input": ["src/rest/"],
   "output": "doc/"
 }

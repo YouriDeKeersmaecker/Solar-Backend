@@ -19,7 +19,7 @@ Complete the environment variables with your secrets, credentials, etc.
 ```bash
 NODE_ENV=development
 DATABASE_URL=mysql://<USERNAME>:<PASSWORD>@localhost:3306/<DATABASE_NAME>
-AUTH_JWT_SECRET=<YOUR-JWT-SECRET> # niet nodig?
+AUTH_JWT_SECRET=<YOUR-JWT-SECRET>
 ```
 
 ## Start this project

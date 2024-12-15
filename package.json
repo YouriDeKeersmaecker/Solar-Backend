@@ -8,7 +8,7 @@
   "private": true,
   "packageManager": "yarn@4.4.0",
   "scripts": {
-    "start:dev": "tsx watch --env-file .env --inspect=0.0.0.0:9001 src/index.ts",
+    "start:dev": "apidoc && tsx watch --env-file .env --inspect=0.0.0.0:9001 src/index.ts",
     "migrate:dev": "prisma migrate dev",
     "migrate:test": "env-cmd -f .env.test prisma migrate dev --skip-seed",
     "migrate:reset:test": "env-cmd -f .env.test prisma migrate reset --skip-seed",
