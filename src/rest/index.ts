@@ -8,81 +8,49 @@ import installPlanetRouter from './planet';
 import installSessionRouter from './session';
 import type { BudgetAppContext, BudgetAppState, KoaApplication } from '../types/koa';
 /**
- * @apiDefine Base
- * @apiParam {Number} id Unique identifier for the resource.
+ * @apiDefine GlobalAPI
+ * @apiVersion 1.0.0
+ * @apiHeader {String} Content-Type application/json
+ * @apiError {Object} 400 Invalid request data
+ * @apiError {Object} 404 Resource not found
+ * @apiError {Object} 500 Internal server error
  */
 
 /**
- * @apiDefine IdParam
- * @apiParam {Number} id The ID of the item to fetch/update/delete.
- */
-
-/**
- * @apiDefine UnauthorizedError
- * @apiError (Error 401) {String} message You need to be authenticated to access this resource.
- * @apiErrorExample {json} Error-Response:
- *     HTTP/1.1 401 Unauthorized
- *     {
- *       "message": "You need to be authenticated to access this resource"
- *     }
- */
-
-/**
- * @apiDefine ForbiddenError
- * @apiError (Error 403) {String} message You don't have access to this resource.
- * @apiErrorExample {json} Error-Response:
- *     HTTP/1.1 403 Forbidden
- *     {
- *       "message": "You don't have access to this resource"
- *     }
- */
-
-/**
- * @apiDefine NotFoundError
- * @apiError (Error 404) {String} message The requested resource could not be found.
- * @apiErrorExample {json} Error-Response:
- *     HTTP/1.1 404 Not Found
- *     {
- *       "message": "The requested resource could not be found"
- *     }
- */
-
-/**
- * @apiDefine BadRequestError
- * @apiError (Error 400) {String} message You provided invalid data.
- * @apiErrorExample {json} Error-Response:
- *     HTTP/1.1 400 Bad Request
- *     {
- *       "message": "You provided invalid data"
- *     }
- */
-
-/**
- * @apiDefine BearerAuth
- * @apiHeader {String} Authorization=Bearer {token} Authentication token.
- */
-
-/**
- * @apiDefine SecurityError
- * @apiError (Error 401) {String} message Unauthorized access due to missing or invalid token.
- * @apiErrorExample {json} Error-Response:
- *     HTTP/1.1 401 Unauthorized
- *     {
- *       "message": "Unauthorized access due to missing or invalid token"
- *     }
- */
-
-/**
- * @api {get} /items/:id Get Item by ID
- * @apiName GetItem
- * @apiGroup Item
- * @apiUse BearerAuth
- * @apiUse IdParam
- * @apiSuccess {Object} item Item details.
- * @apiError (Error 401) {String} message Unauthorized access due to missing or invalid token.
- * @apiError (Error 404) {String} message The requested resource could not be found.
- * @apiUse UnauthorizedError
- * @apiUse NotFoundError
+ * @api {use} /api REST API Router
+ * @apiGroup Router
+ * @apiVersion 1.0.0
+ * @apiDescription Entry point for the REST API.
+ *  This file initializes and combines all route handlers under the `/api` prefix.
+ *
+ * @apiUse GlobalAPI
+ *
+ * @apiExample {js} Example usage:
+ * const Koa = require('koa');
+ * const app = new Koa();
+ * const installAPIRoutes = require('./rest/index');
+ * installAPIRoutes(app);
+ * app.listen(3000);
+ *
+ * @apiName InitializeRoutes
+ * 
+ * @apiSuccessExample {json} Success-Response:
+ * HTTP/1.1 200 OK
+ * {
+ *   "message": "API initialized successfully"
+ * }
+ *
+ *
+ * @apiDescription This router serves as the central hub for
+ *  all API routes, delegating requests to the following modules:
+ *
+ * - `/api/explorer`: Explorer-related operations.
+ * - `/api/health`: Application health check.
+ * - `/api/system`: System-related operations.
+ * - `/api/star`: Star-related operations.
+ * - `/api/resource`: Resource-related operations.
+ * - `/api/planet`: Planet-related operations.
+ * - `/api/session`: Session management.
  */
 export default (app: KoaApplication) => {
   const router = new Router<BudgetAppState, BudgetAppContext>({

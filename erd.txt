@@ -1,0 +1,42 @@
+[Explorer]
+*id
+name
+height
+weight
+email
+password_hash
+roles
++system_id
+
+[System]
+*id
+name
+
+[Star]
+*id
+name
+class
++system_id
+
+[Planet]
+*id
+name
+livable
+oxygenLevels
++system_id
+
+[Planetrecourse]
+**recourse_iD
+**planet_iD
+
+[Resource]
+*id
+name
+hazardous
+type
+
+Explorer *--1 System
+System 1--* Planet
+System 1--* Star
+Planet 1--* Planetrecourse
+Resource 1--* Planetrecourse

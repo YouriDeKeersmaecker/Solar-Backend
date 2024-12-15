@@ -10,14 +10,18 @@ import validate from '../core/validation';
  * @apiName Ping
  * @apiGroup Health
  * 
+ * @apiDescription Use this endpoint to check if the server is responsive.
+ * 
  * @apiSuccess {Boolean} pong Server pongs back.
+ * 
  * @apiSuccessExample {json} Success-Response:
  *     HTTP/1.1 200 OK
  *     {
  *       "pong": true
  *     }
  * 
- * @apiError (Error 400) {String} message Bad Request
+ * @apiError (Error 400) {String} message Bad Request. This might occur if the server is misconfigured.
+ * 
  * @apiErrorExample {json} Error-Response:
  *     HTTP/1.1 400 Bad Request
  *     {
@@ -35,9 +39,12 @@ ping.validationScheme = null;
  * @apiName GetVersion
  * @apiGroup Health
  * 
- * @apiSuccess {String} env The environment the server is running in.
+ * @apiDescription This endpoint provides information about the application's version, environment, and name.
+ * 
+ * @apiSuccess {String} env The environment the server is running in (e.g., production, development).
  * @apiSuccess {String} version The version of the server.
  * @apiSuccess {String} name The name of the application.
+ * 
  * @apiSuccessExample {json} Success-Response:
  *     HTTP/1.1 200 OK
  *     {
@@ -46,13 +53,15 @@ ping.validationScheme = null;
  *       "name": "My Application"
  *     }
  * 
- * @apiError (Error 400) {String} message Bad Request
+ * @apiError (Error 400) {String} message Bad Request. This might occur due to server misconfiguration.
+ * 
  * @apiErrorExample {json} Error-Response:
  *     HTTP/1.1 400 Bad Request
  *     {
  *       "message": "Bad Request"
  *     }
  */
+
 const getVersion = async (ctx: KoaContext<VersionResponse>) => {
   ctx.status = 200;
   ctx.body = healthService.getVersion();
