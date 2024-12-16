@@ -19,7 +19,7 @@
 
 ### Online
 
-- Gebruikersnaam/e-mailadres: youri.dekeersmaecke@student.hogent.be
+- Gebruikersnaam/e-mailadres: youri.dekeersmaecker@student.hogent.be
 - Wachtwoord: 12345678
 
 ## Projectbeschrijving
@@ -34,7 +34,7 @@ De explorer is een soort wetenschapper dat met zijn ruimteschip over verschillen
 > Dit is weinig zinvol indien je enkel Front-end Web Development volgt, verwijder dan deze sectie.
 > Indien je als extra Swagger koos, dan voeg je hier een link toe naar jouw online documentatie. Swagger geeft nl. exact (en nog veel meer) wat je hieronder moet schrijven.
 
-apidoc link
+lokaal apidoc: http://localhost:9000
 
 ## Behaalde minimumvereisten
 
@@ -64,10 +64,10 @@ apidoc link
 
 #### REST-laag
 
-- [ ] meerdere routes met invoervalidatie
+- [x] meerdere routes met invoervalidatie
 - [x] meerdere entiteiten met alle CRUD-operaties
-- [ ] degelijke foutboodschappen
-- [ ] volgt de conventies van een RESTful API
+- [x] degelijke foutboodschappen
+- [X] volgt de conventies van een RESTful API
 - [x] bevat geen domeinlogica
 - [x] geen API calls voor entiteiten die geen zin hebben zonder hun ouder (bv. tussentabellen)
 - [x] degelijke autorisatie/authenticatie op alle routes
@@ -80,7 +80,7 @@ apidoc link
 - [x] minstens één extra technologie die we niet gezien hebben in de les
 - [x] maakt gebruik van de laatste ES-features (async/await, object destructuring, spread operator...)
 - [ ] de applicatie start zonder problemen op gebruikmakend van de instructies in de README
-- [ ] de API draait online
+- [x] de API draait online
 - [ ] duidelijke en volledige README.md
 - [x] er werden voldoende (kleine) commits gemaakt
 - [ ] volledig en tijdig ingediend dossier
@@ -90,7 +90,10 @@ apidoc link
 ### Web Services
 
 > Hoe heb je jouw applicatie gestructureerd (mappen, design patterns...)?
-Ik heb dezelfde structuur als het voorbeeld van in de lessen. Testen staan in  /__test__ map. Configuratie staat in /config en andere zoals tsconfig en jest.config.ts staan in de root folder. mijn apidoc word gegenereerd in /doc. In de src map staan alle functinaliteiten van de api, core bevat alle belangrijke centrale functionaliteiten. Data bevat de databankdata, rest laag zorgt ontvangt de http requests, service communiceert via prisma met de databank voor data op te halen en aan te passen. 
+Ik heb dezelfde structuur als het voorbeeld van in de lessen. Testen staan in  /__test__ map. Configuratie staat in /config en andere zoals tsconfig en jest.config.ts staan in de root folder.
+ mijn apidoc word gegenereerd in /doc. In de src map staan alle functionaliteiten van de api,
+  core bevat alle belangrijke centrale functionaliteiten. Data bevat de databank data, 
+  rest laag zorgt ontvangt de http requests, service communiceert via prisma met de databank voor data op te halen en aan te passen. 
 
 ## Extra technologie
 
@@ -98,7 +101,7 @@ Ik heb dezelfde structuur als het voorbeeld van in de lessen. Testen staan in  /
 
 > Wat is de extra technologie? Hoe werkt het? Voeg een link naar het npm package toe!
 APIdoc https://www.npmjs.com/package/apidoc
-De apidoc html word statish meegegeven elke keer dat de pagina word opgevraagd. Deze word elke keer gegenereerd bij het uitvoeren van yarn start:dev.
+De apidoc html word statisch meegegeven elke keer dat de pagina word opgevraagd. Deze word elke keer gegenereerd bij het uitvoeren van yarn start:dev.
 
 ## Gekende bugs
 
@@ -109,6 +112,7 @@ Er zijn geen gekende bugs in de api.
 ## Reflectie
 
 > Wat vond je van dit project? Wat heb je geleerd? Wat zou je anders doen? Wat vond je goed? Wat vond je minder goed?
-Het was moeilijk om te volgen, en veel zelf uitzoeken. Maar uitendelijk was het super leerrijk, en zou ik dit olod zeker in de opleiding houden. ik denk dat dit zeker een nodige skill is om te hebben (een api structuur een beetje kennen) in het proffesionele IT leven.
+Het was moeilijk om te volgen, en veel zelf uitzoeken.
+Maar uiteindelijk was het super leerrijk, en zou ik dit olod zeker in de opleiding houden. ik denk dat dit zeker een nodige skill is om te hebben (een api structuur een beetje kennen) in het professionele IT leven.
 > Wat zou je aanpassen aan de cursus? Wat zou je behouden? Wat zou je toevoegen?
-Als ik iets zou toevoegen aan de cursus is het een extra les voor de backend-only studenten dat deze mee zouden doen aan de eerste (paar) les(sen) met front-end. Dit zou een beter idee geven van het doel en hoe de api gebruikt zou kunnen worden. Dit was voor mij als aleen backend student heel vaag en abstract in het begin zelf als was eer een beetje uitleg over gegeven.
+Als ik iets zou toevoegen aan de cursus is het een extra les voor de backend-only studenten dat deze mee zouden doen aan de eerste (paar) les(sen) met front-end. Dit zou een beter idee geven van het doel en hoe de api gebruikt zou kunnen worden. Dit was voor mij als alleen backend student heel vaag en abstract in het begin zelf als was eer een beetje uitleg over gegeven.
