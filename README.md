@@ -16,10 +16,10 @@
 Create a `.env` (development) or `.env.test` (testing) file with the following template.
 Complete the environment variables with your secrets, credentials, etc.
 
-```bash
+```bashgit 
 NODE_ENV=development
 DATABASE_URL=mysql://<USERNAME>:<PASSWORD>@localhost:3306/<DATABASE_NAME>
-AUTH_JWT_SECRET=<YOUR-JWT-SECRET>
+AUTH_JWT_SECRET=<YOUR-JWT-SECRET> # not in test environment
 ```
 
 ## Start this project
