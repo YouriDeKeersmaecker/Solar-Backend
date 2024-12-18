@@ -6,9 +6,9 @@
 - Studentennummer: 202301319
 - E-mailadres: youri.dekeersmaecker@student.hogent.be
 - Demo: <DEMO_LINK_HIER>
-- GitHub-repository: <GITHUB_REPO_LINK_HIER>
+- GitHub-repository: https://github.com/HOGENT-frontendweb/frontendweb-2425-YouriDeKeersmaecker
 - Web Services:
-  - Online versie: <LINK_ONLINE_VERSIE_HIER>
+  - Online versie: https://github.com/HOGENT-frontendweb/frontendweb-2425-YouriDeKeersmaecker
 
 ## Logingegevens
 
@@ -25,8 +25,9 @@
 ## Projectbeschrijving
 
 > Omschrijf hier duidelijk waarover jouw project gaat. Voeg een domeinmodel (of EERD) toe om jouw entiteiten te verduidelijken.
-De bedoeling van mijn project is een explorer die kan informatie raadplegen en updaten van systemen en hun entiteiten (stars, resources, planets).
+De bedoeling van mijn project is een dat een user (explorer) informatie kan raadplegen en updaten van systemen en hun entiteiten (stars, resources, planets).
 De explorer is een soort wetenschapper dat met zijn ruimteschip over verschillende systemen reist en daar onderzoek kan doen. Daarna kan hij data toevoegen op basis van wat hij gevonden heeft bv. water op een bepaalde planeet gevonden. Daarnaast als hij specifiek onderzoek wilt doen over een specifiek soort sterren kan hij de locaties van dat soort sterren opzoeken en dat naar daar gaan (filtering in front end). 
+
 
 ## API calls
 
