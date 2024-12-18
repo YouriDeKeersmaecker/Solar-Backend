@@ -1,7 +1,4 @@
 # Dossier
-> Lees <https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet> om te weten hoe een Markdown-bestand opgemaakt moet worden.
-> Verwijder alle instructies (lijnen die starten met >).
-
 - Student: Youri De Keersmaecker
 - Studentennummer: 202301319
 - E-mailadres: youri.dekeersmaecker@student.hogent.be
@@ -110,7 +107,7 @@ lokaal apidoc: http://localhost:9000 of in /doc/index.html
 - [x] meerdere routes met invoervalidatie
 - [x] meerdere entiteiten met alle CRUD-operaties
 - [x] degelijke foutboodschappen
-- [X] volgt de conventies van een RESTful API
+- [x] volgt de conventies van een RESTful API
 - [x] bevat geen domeinlogica
 - [x] geen API calls voor entiteiten die geen zin hebben zonder hun ouder (bv. tussentabellen)
 - [x] degelijke autorisatie/authenticatie op alle routes
@@ -132,17 +129,17 @@ lokaal apidoc: http://localhost:9000 of in /doc/index.html
 
 ### Web Services
 
-> Hoe heb je jouw applicatie gestructureerd (mappen, design patterns...)?
 Ik heb dezelfde structuur als het voorbeeld van in de lessen. 
 
-- Tests are located in the `/__test__` directory.
-- Configuration files, such as `tsconfig` and `jest.config.ts`, are found in the root folder.
-- API documentation is generated in the `/doc` folder.
-- The `src` folder contains the core functionality of the API:
-  - `core` includes all essential central functionalities.
-  - `data` handles database-related operations.
-  - `rest` processes incoming HTTP requests.
-  - `service` communicates with the database via Prisma to retrieve and modify data.
+- Tests bevinden zich in de directory `/__test__`.
+- Configuratiebestanden, zoals `tsconfig` en `jest.config.ts`, zijn te vinden in de hoofdmap.
+- API-documentatie wordt gegenereerd in de map `/doc`.
+- De map `src` bevat de kernfunctionaliteit van de API:
+  - `core` omvat alle essentiële centrale functionaliteiten.
+  - `data` beheert database-gerelateerde operaties.
+  - `rest` verwerkt binnenkomende HTTP-verzoeken.
+  - `service` communiceert met de database via Prisma om gegevens op te halen en aan te passen.
+
 
 ## Extra technologie
 
