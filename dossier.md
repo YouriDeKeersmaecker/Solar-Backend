@@ -35,7 +35,8 @@ De explorer is een soort wetenschapper dat met zijn ruimteschip over verschillen
 > Dit is weinig zinvol indien je enkel Front-end Web Development volgt, verwijder dan deze sectie.
 > Indien je als extra Swagger koos, dan voeg je hier een link toe naar jouw online documentatie. Swagger geeft nl. exact (en nog veel meer) wat je hieronder moet schrijven.
 
-lokaal apidoc: http://localhost:9000
+lokaal apidoc: http://localhost:9000 
+apidoc publiek gezet voor demo: 
 
 ## Behaalde minimumvereisten
 

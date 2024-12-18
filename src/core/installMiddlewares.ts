@@ -7,6 +7,7 @@ import { getLogger } from './logging';
 import ServiceError from './serviceError';
 import koaStatic from 'koa-static';
 import path from 'path';
+import mount from 'koa-mount'; // Import koa-mount
 
 const NODE_ENV = config.get<string>('env');
 const CORS_ORIGINS = config.get<string[]>('cors.origins');
@@ -103,6 +104,7 @@ export default function installMiddlewares(app: KoaApplication) {
   // Serve pre-generated API documentation
   //if (isDevelopment) {
   const apiDocsPath = path.resolve(__dirname, '../../doc'); // Path to static API docs
+  app.use(mount('/docs', koaStatic(apiDocsPath)));
   app.use(koaStatic(apiDocsPath));
   //}
   
