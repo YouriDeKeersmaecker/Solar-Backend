@@ -102,12 +102,11 @@ export default function installMiddlewares(app: KoaApplication) {
   });
 
   // Serve pre-generated API documentation
-  //if (isDevelopment) {
-  const apiDocsPath = path.resolve(__dirname, '../../doc'); // Path to static API docs
-  app.use(mount('/docs', koaStatic(apiDocsPath)));
-  app.use(koaStatic(apiDocsPath));
-  console.log('Static docs path:', apiDocsPath);
-  //}
+  if (isDevelopment) {
+    const apiDocsPath = path.resolve(__dirname, '../../doc'); // Path to static API docs
+    app.use(mount('/docs', koaStatic(apiDocsPath)));
+    app.use(koaStatic(apiDocsPath));
+  }
   
   app.use(async (ctx, next) => {
     await next();

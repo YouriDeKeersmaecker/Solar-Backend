@@ -14,33 +14,74 @@
 
 ### Lokaal
 
+#### Admin
 - Gebruikersnaam/e-mailadres: youri.dekeersmaecker@student.hogent.be
+- Wachtwoord: 12345678
+
+#### Authorized
+- Gebruikersnaam/e-mailadres: youri.dekeersmaecke@student.hogent.be
 - Wachtwoord: 12345678
 
 ### Online
 
+#### Admin
 - Gebruikersnaam/e-mailadres: youri.dekeersmaecker@student.hogent.be
 - Wachtwoord: 12345678
 
+#### Authorized
+- Gebruikersnaam/e-mailadres: youri.dekeersmaecke@student.hogent.be
+- Wachtwoord: 12345678
+
+
 ## Projectbeschrijving
 
-> Omschrijf hier duidelijk waarover jouw project gaat. Voeg een domeinmodel (of EERD) toe om jouw entiteiten te verduidelijken.
 De bedoeling van mijn project is een dat een user (explorer) informatie kan raadplegen en updaten van systemen en hun entiteiten (stars, resources, planets).
 De explorer is een soort wetenschapper dat met zijn ruimteschip over verschillende systemen reist en daar onderzoek kan doen. Daarna kan hij data toevoegen op basis van wat hij gevonden heeft bv. water op een bepaalde planeet gevonden. Daarnaast als hij specifiek onderzoek wilt doen over een specifiek soort sterren kan hij de locaties van dat soort sterren opzoeken en dat naar daar gaan (filtering in front end). 
-
+![alt text](/garbage/ERD.png)
 
 ## API calls
 
-> Maak hier een oplijsting van alle API cals in jouw applicatie. Groepeer dit per entiteit. Hieronder een voorbeeld.
-> Dit is weinig zinvol indien je enkel Front-end Web Development volgt, verwijder dan deze sectie.
-> Indien je als extra Swagger koos, dan voeg je hier een link toe naar jouw online documentatie. Swagger geeft nl. exact (en nog veel meer) wat je hieronder moet schrijven.
+# API Calls Overview
 
-lokaal apidoc: http://localhost:9000 
-apidoc publiek gezet voor demo: 
+## Explorer
+- **GET /explorers** - Get all explorers
+- **GET /explorers/{id}** - Get explorer by ID
+- **POST /explorers** - Create a new explorer
+- **PUT /explorers/{id}** - Update an existing explorer by ID
+- **DELETE /explorers/{id}** - Delete an explorer by ID
+
+## System
+- **GET /systems** - Get all systems
+- **GET /systems/{id}** - Get system by ID
+- **POST /systems** - Create a new system
+- **PUT /systems/{id}** - Update an existing system by ID
+- **DELETE /systems/{id}** - Delete a system by ID
+
+## Planet
+- **GET /planets** - Get all planets
+- **GET /planets/{id}** - Get planet by ID
+- **POST /planets** - Create a new planet
+- **PUT /planets/{id}** - Update an existing planet by ID
+- **DELETE /planets/{id}** - Delete a planet by ID
+
+## Star
+- **GET /stars** - Get all stars
+- **GET /stars/{id}** - Get star by ID
+- **POST /stars** - Create a new star
+- **PUT /stars/{id}** - Update an existing star by ID
+- **DELETE /stars/{id}** - Delete a star by ID
+
+## Resource
+- **GET /resources** - Get all resources
+- **GET /resources/{id}** - Get resource by ID
+- **POST /resources** - Create a new resource
+- **PUT /resources/{id}** - Update an existing resource by ID
+- **DELETE /resources/{id}** - Delete a resource by ID
+
+lokaal apidoc: http://localhost:9000 of in /doc/index.html
+
 
 ## Behaalde minimumvereisten
-
-> Duid per vak aan welke minimumvereisten je denkt behaald te hebben
 
 ### Web Services
 
@@ -77,13 +118,13 @@ apidoc publiek gezet voor demo:
 #### Algemeen
 
 - [x] er is een minimum aan logging en configuratie voorzien
-- [ ] een aantal niet-triviale én werkende integratietesten (min. 1 entiteit in REST-laag >= 90% coverage, naast de user testen)
+- [x] een aantal niet-triviale én werkende integratietesten (min. 1 entiteit in REST-laag >= 90% coverage, naast de user testen)
 - [x] node_modules, .env, productiecredentials... werden niet gepushed op GitHub
 - [x] minstens één extra technologie die we niet gezien hebben in de les
 - [x] maakt gebruik van de laatste ES-features (async/await, object destructuring, spread operator...)
-- [ ] de applicatie start zonder problemen op gebruikmakend van de instructies in de README
+- [x] de applicatie start zonder problemen op gebruikmakend van de instructies in de README
 - [x] de API draait online
-- [ ] duidelijke en volledige README.md
+- [x] duidelijke en volledige README.md
 - [x] er werden voldoende (kleine) commits gemaakt
 - [ ] volledig en tijdig ingediend dossier
 
@@ -92,18 +133,24 @@ apidoc publiek gezet voor demo:
 ### Web Services
 
 > Hoe heb je jouw applicatie gestructureerd (mappen, design patterns...)?
-Ik heb dezelfde structuur als het voorbeeld van in de lessen. Testen staan in  /__test__ map. Configuratie staat in /config en andere zoals tsconfig en jest.config.ts staan in de root folder.
- mijn apidoc word gegenereerd in /doc. In de src map staan alle functionaliteiten van de api,
-  core bevat alle belangrijke centrale functionaliteiten. Data bevat de databank data, 
-  rest laag zorgt ontvangt de http requests, service communiceert via prisma met de databank voor data op te halen en aan te passen. 
+Ik heb dezelfde structuur als het voorbeeld van in de lessen. 
+
+- Tests are located in the `/__test__` directory.
+- Configuration files, such as `tsconfig` and `jest.config.ts`, are found in the root folder.
+- API documentation is generated in the `/doc` folder.
+- The `src` folder contains the core functionality of the API:
+  - `core` includes all essential central functionalities.
+  - `data` handles database-related operations.
+  - `rest` processes incoming HTTP requests.
+  - `service` communicates with the database via Prisma to retrieve and modify data.
 
 ## Extra technologie
 
 ### Web Services
 
-> Wat is de extra technologie? Hoe werkt het? Voeg een link naar het npm package toe!
 APIdoc https://www.npmjs.com/package/apidoc
-De apidoc html word statisch meegegeven elke keer dat de pagina word opgevraagd. Deze word elke keer gegenereerd bij het uitvoeren van yarn start:dev.
+
+De apidoc html word statisch meegegeven elke keer dat de pagina word opgevraagd. Deze word elke keer gegenereerd bij het uitvoeren van yarn start:dev. De apidoc vraagt ook om authenticatie.
 
 ## Gekende bugs
 
@@ -113,8 +160,8 @@ Er zijn geen gekende bugs in de api.
 
 ## Reflectie
 
-> Wat vond je van dit project? Wat heb je geleerd? Wat zou je anders doen? Wat vond je goed? Wat vond je minder goed?
 Het was moeilijk om te volgen, en veel zelf uitzoeken.
 Maar uiteindelijk was het super leerrijk, en zou ik dit olod zeker in de opleiding houden. ik denk dat dit zeker een nodige skill is om te hebben (een api structuur een beetje kennen) in het professionele IT leven.
-> Wat zou je aanpassen aan de cursus? Wat zou je behouden? Wat zou je toevoegen?
-Als ik iets zou toevoegen aan de cursus is het een extra les voor de backend-only studenten dat deze mee zouden doen aan de eerste (paar) les(sen) met front-end. Dit zou een beter idee geven van het doel en hoe de api gebruikt zou kunnen worden. Dit was voor mij als alleen backend student heel vaag en abstract in het begin zelf als was eer een beetje uitleg over gegeven.
+
+
+Als ik iets zou toevoegen aan de cursus, dan zou het een extra les zijn voor de backend-studenten, zodat zij de eerste (paar) les(sen) samen met de front-end studenten zouden volgen. Dit zou een beter idee geven van het doel en hoe de api gebruikt zou kunnen worden. Dit was voor mij als backend-only student heel vaag en abstract in het begin zelf als was eer een beetje uitleg over gegeven.
