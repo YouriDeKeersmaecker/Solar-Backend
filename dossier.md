@@ -2,7 +2,7 @@
 - Student: Youri De Keersmaecker
 - Studentennummer: 202301319
 - E-mailadres: youri.dekeersmaecker@student.hogent.be
-- Demo: <DEMO_LINK_HIER>
+- Demo: https://hogent.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=e8eba014-65b3-4889-befc-b24a0145bef0
 - GitHub-repository: https://github.com/HOGENT-frontendweb/frontendweb-2425-YouriDeKeersmaecker
 - Web Services:
   - Online versie: https://github.com/HOGENT-frontendweb/frontendweb-2425-YouriDeKeersmaecker
@@ -123,7 +123,7 @@ lokaal apidoc: http://localhost:9000 of in /doc/index.html
 - [x] de API draait online
 - [x] duidelijke en volledige README.md
 - [x] er werden voldoende (kleine) commits gemaakt
-- [ ] volledig en tijdig ingediend dossier
+- [x] volledig en tijdig ingediend dossier
 
 ## Projectstructuur
 
