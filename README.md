@@ -1,8 +1,3 @@
-# Examenopdracht Front-end Web Development & Web Services
-
-- Student: Youri De Keersmaecker
-- Studentennummer: 301319yd
-- E-mailadres: youri.dekeersmaecker@student.hogent.be
 
 ## Requirements
 
